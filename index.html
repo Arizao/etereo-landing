@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =========================================================
+       SEO BÁSICO Y METADATOS DE MARCA
+       Personaliza el dominio og:url, og:image y favicon cuando
+       subas el sitio a Vercel o Netlify.
+  ========================================================== -->
+  <title>Etéreo — Agencia Creativa · Diseño, Video, Dron, Ads & Web</title>
+  <meta name="description" content="En Etéreo creamos diseño, video, tomas con dron, sitios web y campañas de publicidad pensadas para marcas que quieren destacar y convertir visitas en clientes." />
+  <meta name="keywords" content="agencia creativa, diseño gráfico, video, dron, marketing digital, publicidad, Meta Ads, TikTok Ads, sitios web, landing pages, México, Etéreo" />
+  <meta name="author" content="Etéreo Agencia Creativa" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#F7F7F2" />
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Etéreo — Hacemos que tu marca se vea increíble y venda más." />
+  <meta property="og:description" content="Diseño, video, dron, contenido, campañas de publicidad y sitios web diseñados para marcas con visión." />
+  <meta property="og:locale" content="es_MX" />
+  <!-- TODO: Cuando subas una imagen OG (1200x630) a /assets/img/og-etereo.jpg, descomenta esta línea:
+  <meta property="og:image" content="https://tudominio.com/assets/img/og-etereo.jpg" /> -->
+
+  <!-- Favicon inline basado en el isotipo de Etéreo (rombo con destello de 4 puntas) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2 L98 50 C58 48 52 42 50 2 Z M98 50 L50 98 C52 58 58 52 98 50 Z M50 98 L2 50 C42 52 48 58 50 98 Z M2 50 L50 2 C48 42 42 48 2 50 Z' fill='%23121212'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Instrument Serif (regular & italic) + Poppins (300..700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 CDN con configuración de tokens de marca -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F7F2',
+            ink: '#121212',
+            charcoal: '#1E1E1E',
+            cobalt: '#0F2BFF',
+            lime: '#E2F87B',
+            lavender: '#C9A2E8',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+          borderRadius: {
+            editorial: '1.75rem',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Estilos editoriales personalizados y animaciones CSS puras -->
+  <style>
+    :root {
+      --bg-cream: #F7F7F2;
+      --ink: #121212;
+      --charcoal: #1E1E1E;
+      --cobalt: #0F2BFF;
+      --lime: #E2F87B;
+      --lavender: #C9A2E8;
+    }
+
+    html {
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Textura sutil de papel editorial para dar profundidad sin ruido visual */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Selección editorial */
+    ::selection {
+      background-color: var(--lime);
+      color: var(--ink);
+    }
+
+    /* Navbar al hacer scroll */
+    .navbar-scrolled {
+      background-color: rgba(247, 247, 242, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(18, 18, 18, 0.12);
+    }
+
+    /* Mask Reveal para títulos del Hero al cargar */
+    .mask-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+      margin-bottom: -0.06em;
+    }
+
+    .mask-inner {
+      display: inline-block;
+      transform: translateY(108%);
+      opacity: 0;
+      animation: maskReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .mask-delay-1 { animation-delay: 0.08s; }
+    .mask-delay-2 { animation-delay: 0.2s; }
+    .mask-delay-3 { animation-delay: 0.32s; }
+
+    @keyframes maskReveal {
+      0% {
+        transform: translateY(108%);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0%);
+        opacity: 1;
+      }
+    }
+
+    /* Entrada suave de elementos del hero */
+    .hero-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-fade-1 { animation-delay: 0.05s; }
+    .hero-fade-2 { animation-delay: 0.42s; }
+    .hero-fade-3 { animation-delay: 0.56s; }
+    .hero-fade-4 { animation-delay: 0.28s; }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Marquesina infinita (Ticker) */
+    .marquee-wrapper {
+      overflow: hidden;
+      user-select: none;
+      display: flex;
+    }
+
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      white-space: nowrap;
+      animation: marqueeScroll 28s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Animaciones fade-up con IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+
+    /* Destellos de 4 puntas con rotación sutil al hacer scroll */
+    .sparkle-scroll {
+      transform-origin: center;
+      will-change: transform;
+      transition: transform 0.12s linear;
+    }
+
+    /* Rotación sutil extra para elementos flotantes */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-slow {
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    /* Tarjetas de servicios con interacción editorial */
+    .service-card {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.35s ease,
+                  border-color 0.35s ease,
+                  box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--ink);
+      box-shadow: 0 18px 40px -20px rgba(18, 18, 18, 0.22);
+    }
+
+    .service-card:hover .service-sparkle {
+      color: var(--lavender);
+      transform: rotate(90deg) scale(1.12);
+    }
+
+    .service-sparkle {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+    }
+
+    /* Botón de portafolio con estado editorial */
+    .portfolio-btn {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.3s ease,
+                  color 0.3s ease,
+                  box-shadow 0.35s ease;
+    }
+    .portfolio-btn:hover {
+      transform: translateY(-2px);
+      background-color: var(--cobalt);
+      color: var(--bg-cream);
+      box-shadow: 0 14px 30px -12px rgba(15, 43, 255, 0.45);
+    }
+
+    /* Acordeón FAQ fluido */
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-item[data-open="true"] .faq-answer {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+
+    .faq-icon {
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+      background-color: var(--ink);
+      color: var(--lime);
+      border-color: var(--ink);
+    }
+
+    /* Pills de selección en formulario de contacto */
+    .service-pill {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .service-pill[aria-pressed="true"] {
+      background-color: var(--cobalt);
+      color: var(--bg-cream);
+      border-color: var(--cobalt);
+      box-shadow: 0 8px 20px -10px rgba(15, 43, 255, 0.55);
+    }
+
+    /* Enlace editorial con subrayado animado */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--cobalt);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Menú móvil */
+    #mobile-menu {
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #mobile-menu.menu-closed {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+    }
+    #mobile-menu.menu-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Respeto a usuarios con movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      .mask-inner,
+      .hero-fade,
+      .reveal,
+      .marquee-track,
+      .float-slow {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased">
+
+  <!-- Textura sutil editorial (imperceptible pero táctil) -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       DEFINICIONES SVG REUTILIZABLES (Isotipo y Destello 4 puntas)
+       Basados fielmente en tu logotipo /assets/img/logo-etereo.png
+  ========================================================== -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <!-- Isotipo de Etéreo: rombo con estrella/destello de 4 puntas al centro -->
+      <symbol id="etereo-isotipo" viewBox="0 0 100 100">
+        <path d="M50 2 L98 50 C57 48 52 43 50 2 Z M98 50 L50 98 C52 57 57 52 98 50 Z M50 98 L2 50 C43 52 48 57 50 98 Z M2 50 L50 2 C48 43 43 48 2 50 Z" fill="currentColor" />
+      </symbol>
+      <!-- Destello editorial de 4 puntas -->
+      <symbol id="etereo-sparkle" viewBox="0 0 100 100">
+        <path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="currentColor" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       1. NAVBAR (Sticky con transición traslúcida en scroll)
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between">
+
+      <!-- Izquierda: Isotipo SVG + "Etéreo" en Instrument Serif italic -->
+      <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-full pr-2" aria-label="Etéreo — Inicio">
+        <!--
+          NOTA PARA LOGO PNG:
+          Si prefieres usar tu archivo PNG original en lugar del SVG + fuente,
+          reemplaza el bloque <svg> y <span> de abajo por:
+          <img src="./assets/img/logo-etereo.png" alt="Etéreo Agencia Creativa" class="h-9 w-auto" />
+        -->
+        <svg class="w-7 h-7 text-ink transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">
+          <use href="#etereo-isotipo"></use>
+        </svg>
+        <span class="font-serif italic text-[1.95rem] leading-none tracking-tight text-ink">
+          Etéreo
+        </span>
+      </a>
+
+      <!-- Centro: Enlaces de navegación (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-[0.9rem] font-normal text-ink/85" aria-label="Navegación principal">
+        <a href="#servicios" class="nav-link hover:text-ink transition-colors">Servicios</a>
+        <a href="#demo-reel" class="nav-link hover:text-ink transition-colors">Demo Reel</a>
+        <a href="#portafolio" class="nav-link hover:text-ink transition-colors">Portafolio</a>
+        <a href="#paquetes" class="nav-link hover:text-ink transition-colors">Paquetes</a>
+        <a href="#faq" class="nav-link hover:text-ink transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Derecha: Botón "Cotizar" + Menú hamburguesa móvil -->
+      <div class="flex items-center gap-3">
+        <a href="#contacto" class="hidden sm:inline-flex items-center justify-center rounded-full bg-ink text-cream text-[0.875rem] font-medium px-6 py-2.5 transition-all duration-300 hover:bg-cobalt hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt">
+          Cotizar
+        </a>
+
+        <!-- Botón Hamburguesa (Móvil) -->
+        <button id="menu-toggle" type="button" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-ink/20 text-ink hover:bg-ink hover:text-cream transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="icon-hamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="menu-closed md:hidden absolute top-20 left-0 right-0 bg-cream border-b border-ink/15 shadow-xl">
+      <nav class="px-6 py-6 flex flex-col gap-1" aria-label="Menú móvil">
+        <a href="#servicios" class="mobile-link py-3 border-b border-ink/10 text-base font-medium text-ink flex items-center justify-between">
+          <span>Servicios</span>
+          <svg class="w-3.5 h-3.5 text-lavender"><use href="#etereo-sparkle"></use></svg>
+        </a>
+        <a href="#demo-reel" class="mobile-link py-3 border-b border-ink/10 text-base font-medium text-ink flex items-center justify-between">
+          <span>Demo Reel</span>
+          <svg class="w-3.5 h-3.5 text-lavender"><use href="#etereo-sparkle"></use></svg>
+        </a>
+        <a href="#portafolio" class="mobile-link py-3 border-b border-ink/10 text-base font-medium text-ink flex items-center justify-between">
+          <span>Portafolio</span>
+          <svg class="w-3.5 h-3.5 text-lavender"><use href="#etereo-sparkle"></use></svg>
+        </a>
+        <a href="#paquetes" class="mobile-link py-3 border-b border-ink/10 text-base font-medium text-ink flex items-center justify-between">
+          <span>Paquetes</span>
+          <svg class="w-3.5 h-3.5 text-lavender"><use href="#etereo-sparkle"></use></svg>
+        </a>
+        <a href="#faq" class="mobile-link py-3 border-b border-ink/10 text-base font-medium text-ink flex items-center justify-between">
+          <span>FAQ</span>
+          <svg class="w-3.5 h-3.5 text-lavender"><use href="#etereo-sparkle"></use></svg>
+        </a>
+        <a href="#contacto" class="mobile-link mt-5 inline-flex items-center justify-center rounded-full bg-ink text-cream text-sm font-medium py-3.5 px-6 hover:bg-cobalt transition-colors">
+          Cotizar mi proyecto
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- =========================================================
+         2. HERO — Editorial Audaz + Composición Visual SVG
+    ========================================================== -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-x-clip">
+      <!-- Curva orgánica sutil de fondo -->
+      <svg class="pointer-events-none absolute -top-24 -right-32 w-[680px] h-[680px] opacity-[0.07] text-ink" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <path d="M520 40C410 180 120 110 70 300C20 490 280 560 560 440" stroke="currentColor" stroke-width="1.5" />
+        <path d="M570 110C430 230 180 160 110 350C40 540 310 590 590 490" stroke="currentColor" stroke-width="1" stroke-dasharray="6 10" />
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Columna izquierda: Copy principal -->
+          <div class="lg:col-span-7 relative z-10">
+            <!-- Badge superior tipo sticker sutil -->
+            <div class="hero-fade hero-fade-1 inline-flex items-center gap-2.5 border border-ink/20 bg-cream rounded-full px-4 py-1.5 mb-7 shadow-[2px_2px_0px_#121212]">
+              <svg class="w-3.5 h-3.5 text-lavender sparkle-scroll" data-speed="0.08" aria-hidden="true">
+                <use href="#etereo-sparkle"></use>
+              </svg>
+              <span class="text-[0.75rem] sm:text-[0.8rem] font-medium tracking-wide text-ink">
+                Agencia creativa · Diseño, Video, Ads &amp; Web
+              </span>
+            </div>
+
+            <!-- H1 Editorial con Mask Reveal -->
+            <h1 class="font-serif text-[3.1rem] leading-[1.02] sm:text-[4.3rem] lg:text-[5.25rem] xl:text-[5.6rem] tracking-[-0.02em] text-ink font-normal">
+              <span class="mask-line">
+                <span class="mask-inner mask-delay-1">Hacemos que tu</span>
+              </span>
+              <span class="mask-line">
+                <span class="mask-inner mask-delay-2">
+                  marca se vea
+                  <em class="italic font-normal text-ink relative inline-block">
+                    increíble
+                    <!-- Trazo orgánico sutil bajo la palabra clave -->
+                    <svg class="w-full h-3 sm:h-4 absolute -bottom-1 left-0 text-lime -z-10" viewBox="0 0 220 20" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M3 14C55 5 145 3 217 12" stroke="currentColor" stroke-width="10" stroke-linecap="round" />
+                    </svg>
+                  </em>
+                </span>
+              </span>
+              <span class="mask-line">
+                <span class="mask-inner mask-delay-3">y venda más.</span>
+              </span>
+            </h1>
+
+            <!-- Subtítulo en Poppins -->
+            <p class="hero-fade hero-fade-2 mt-7 text-[0.98rem] sm:text-[1.08rem] leading-[1.7] text-ink/75 max-w-xl font-light">
+              En Etéreo creamos diseño, video, sitios web y campañas de publicidad pensadas para marcas que quieren destacar, conectar con su audiencia y convertir visitas en clientes.
+            </p>
+
+            <!-- Botones de acción -->
+            <div class="hero-fade hero-fade-3 mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+              <a href="#contacto" class="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink text-cream text-[0.92rem] font-medium px-7 py-3.5 transition-all duration-300 hover:bg-cobalt hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(15,43,255,0.55)]">
+                <span>Cotizar mi proyecto</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                </svg>
+              </a>
+              <a href="#demo-reel" class="inline-flex items-center justify-center gap-2.5 rounded-full border border-ink text-ink text-[0.92rem] font-medium px-7 py-3.5 bg-transparent transition-all duration-300 hover:bg-ink hover:text-cream hover:-translate-y-0.5">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+                <span>Ver Demo Reel</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Composición visual editorial contemporánea -->
+          <div class="lg:col-span-5 hero-fade hero-fade-4 relative flex items-center justify-center">
+            <div class="relative w-full max-w-[440px] aspect-[4/4.35] rounded-[2rem] bg-ink border border-ink p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_30px_60px_-28px_rgba(18,18,18,0.45)]">
+
+              <!-- Línea orgánica SVG en Lima ácida y Azul cobalto -->
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 440" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <path d="M-30 330 C60 220, 140 390, 240 240 C310 135, 360 155, 440 40" stroke="#0F2BFF" stroke-width="56" stroke-linecap="round" opacity="0.92" />
+                <path d="M-20 355 C85 245, 165 405, 255 255 C325 140, 355 180, 445 85" stroke="#E2F87B" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="318" cy="112" r="46" stroke="#F7F7F2" stroke-width="1" stroke-dasharray="4 6" opacity="0.35" />
+              </svg>
+
+              <!-- Encabezado de póster editorial -->
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-cream/10 backdrop-blur-sm border border-cream/20 px-3 py-1 text-[0.7rem] tracking-widest uppercase text-cream/90">
+                  Estudio · MX
+                </span>
+                <svg class="w-9 h-9 text-lavender sparkle-scroll" data-speed="0.14" aria-hidden="true">
+                  <use href="#etereo-sparkle"></use>
+                </svg>
+              </div>
+
+              <!-- Centro: Isotipo de Etéreo grande en cream con halo lila sutil -->
+              <div class="relative z-10 flex flex-col items-center justify-center my-auto float-slow">
+                <div class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+                  <svg class="w-full h-full text-cream drop-shadow-[0_14px_26px_rgba(0,0,0,0.45)]" aria-hidden="true">
+                    <use href="#etereo-isotipo"></use>
+                  </svg>
+                </div>
+                <span class="font-serif italic text-cream text-[2.6rem] sm:text-[3rem] leading-none mt-2 tracking-tight">
+                  Etéreo
+                </span>
+              </div>
+
+              <!-- Pie de póster editorial -->
+              <div class="relative z-10 flex items-end justify-between border-t border-cream/20 pt-4">
+                <div>
+                  <p class="text-[0.68rem] uppercase tracking-[0.18em] text-lime font-medium">
+                    Dirección Creativa
+                  </p>
+                  <p class="text-cream/85 text-xs sm:text-sm font-light mt-0.5">
+                    Diseño · Video · Dron · Ads · Web
+                  </p>
+                </div>
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-lime text-ink font-serif italic text-lg">
+                  ✦
+                </span>
+              </div>
+            </div>
+
+            <!-- Destello lila exterior flotante (rotación con scroll) -->
+            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-lavender absolute -top-5 -left-2 sm:-left-6 sparkle-scroll pointer-events-none" data-speed="-0.16" aria-hidden="true">
+              <use href="#etereo-sparkle"></use>
+            </svg>
+
+            <!-- Etiqueta sticker inferior flotante -->
+            <div class="hidden sm:flex items-center gap-2 absolute -bottom-4 -right-3 bg-lime text-ink border border-ink rounded-full px-4 py-2 text-xs font-semibold tracking-tight shadow-[3px_3px_0px_#121212]">
+              <svg class="w-3.5 h-3.5 text-ink"><use href="#etereo-isotipo"></use></svg>
+              <span>Resultados medibles</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. MARQUESINA INFINITA (TICKER)
+    ========================================================== -->
+    <div class="bg-ink text-lime py-4 sm:py-5 border-y border-ink overflow-hidden" aria-label="Especialidades de Etéreo">
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          <span class="text-sm sm:text-base font-medium tracking-[0.14em] uppercase px-5">
+            DISEÑO &amp; IDENTIDAD <span class="text-lavender mx-3">✦</span> VIDEO &amp; DRON <span class="text-lavender mx-3">✦</span> MARKETING &amp; ADS <span class="text-lavender mx-3">✦</span> SITIOS WEB &amp; LANDING PAGES <span class="text-lavender mx-3">✦</span>
+          </span>
+          <span class="text-sm sm:text-base font-medium tracking-[0.14em] uppercase px-5">
+            DISEÑO &amp; IDENTIDAD <span class="text-lavender mx-3">✦</span> VIDEO &amp; DRON <span class="text-lavender mx-3">✦</span> MARKETING &amp; ADS <span class="text-lavender mx-3">✦</span> SITIOS WEB &amp; LANDING PAGES <span class="text-lavender mx-3">✦</span>
+          </span>
+          <span class="text-sm sm:text-base font-medium tracking-[0.14em] uppercase px-5" aria-hidden="true">
+            DISEÑO &amp; IDENTIDAD <span class="text-lavender mx-3">✦</span> VIDEO &amp; DRON <span class="text-lavender mx-3">✦</span> MARKETING &amp; ADS <span class="text-lavender mx-3">✦</span> SITIOS WEB &amp; LANDING PAGES <span class="text-lavender mx-3">✦</span>
+          </span>
+          <span class="text-sm sm:text-base font-medium tracking-[0.14em] uppercase px-5" aria-hidden="true">
+            DISEÑO &amp; IDENTIDAD <span class="text-lavender mx-3">✦</span> VIDEO &amp; DRON <span class="text-lavender mx-3">✦</span> MARKETING &amp; ADS <span class="text-lavender mx-3">✦</span> SITIOS WEB &amp; LANDING PAGES <span class="text-lavender mx-3">✦</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         4. DEMO REEL (#demo-reel)
+    ========================================================== -->
+    <section id="demo-reel" class="py-20 sm:py-28 relative">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        <!-- Encabezado de sección -->
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 reveal">
+          <div class="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.2em] text-ink/60 font-medium mb-4">
+            <svg class="w-3.5 h-3.5 text-lavender sparkle-scroll" data-speed="0.1"><use href="#etereo-sparkle"></use></svg>
+            <span>Showreel</span>
+            <svg class="w-3.5 h-3.5 text-lavender sparkle-scroll" data-speed="-0.1"><use href="#etereo-sparkle"></use></svg>
+          </div>
+          <h2 class="font-serif text-[2.8rem] sm:text-[3.8rem] lg:text-[4.25rem] leading-[1.03] text-ink font-normal">
+            Nuestro <em class="italic">Demo Reel</em>.
+          </h2>
+          <p class="mt-4 text-[0.98rem] sm:text-[1.05rem] text-ink/70 font-light leading-relaxed">
+            Un vistazo rápido a nuestra dirección visual, edición, tomas aéreas y campañas.
+          </p>
+        </div>
+
+        <!-- Marco editorial 16:9 responsivo con video de YouTube -->
+        <div class="reveal reveal-delay-1 relative">
+          <!-- Detalle decorativo detrás del frame -->
+          <div class="hidden sm:block absolute -inset-2.5 rounded-[2.2rem] border border-ink/15 -rotate-[0.6deg] pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative rounded-[1.5rem] sm:rounded-[2rem] bg-ink p-2.5 sm:p-4 border border-ink shadow-[0_28px_60px_-24px_rgba(18,18,18,0.35)]">
+            <!-- Barra superior editorial tipo visor -->
+            <div class="flex items-center justify-between px-2 pb-2.5 sm:pb-3 text-[0.7rem] text-cream/65 tracking-widest uppercase">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-lime"></span>
+                <span>Etéreo · Reel Oficial</span>
+              </div>
+              <span class="hidden sm:inline">HD · 16:9</span>
+            </div>
+
+            <!-- Contenedor iframe 16:9 -->
+            <div class="relative w-full aspect-video rounded-[1rem] sm:rounded-[1.25rem] overflow-hidden bg-charcoal">
+              <iframe
+                class="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/S5YBWXsfoN4?rel=0"
+                title="Etéreo — Demo Reel Agencia Creativa"
+                frameborder="0"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Destello decorativo en esquina -->
+          <svg class="hidden md:block w-11 h-11 text-lavender absolute -bottom-5 -right-5 sparkle-scroll pointer-events-none" data-speed="0.12" aria-hidden="true">
+            <use href="#etereo-sparkle"></use>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SERVICIOS (#servicios) — Grid de 5 tarjetas (3 + 2 centradas)
+    ========================================================== -->
+    <section id="servicios" class="py-20 sm:py-28 border-t border-ink/10 relative overflow-x-clip">
+      <!-- Curva orgánica sutil de fondo -->
+      <svg class="pointer-events-none absolute top-10 -left-40 w-[520px] h-[520px] opacity-[0.06] text-cobalt" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+        <path d="M20 120 C160 40, 220 340, 480 260" stroke="currentColor" stroke-width="2" />
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
+        <!-- Encabezado -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.2em] text-ink/60 font-medium mb-4">
+              <svg class="w-3.5 h-3.5 text-ink"><use href="#etereo-isotipo"></use></svg>
+              <span>Lo que hacemos</span>
+            </div>
+            <h2 class="font-serif text-[2.8rem] sm:text-[3.7rem] lg:text-[4.2rem] leading-[1.03] text-ink font-normal">
+              Servicios pensados para <em class="italic">crecer</em>.
+            </h2>
+          </div>
+          <p class="text-[0.95rem] text-ink/70 font-light max-w-sm leading-relaxed">
+            Desde tu identidad visual hasta la página que convierte tus anuncios en clientes reales.
+          </p>
+        </div>
+
+        <!-- Fila superior: 3 tarjetas en desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+          <!-- Servicio 1 -->
+          <article class="service-card reveal bg-cream border border-ink/20 rounded-editorial p-7 sm:p-8 flex flex-col justify-between min-h-[260px]">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-ink/20 text-xs font-semibold text-ink">
+                  01
+                </span>
+                <svg class="service-sparkle w-6 h-6 text-ink/80" aria-hidden="true">
+                  <use href="#etereo-sparkle"></use>
+                </svg>
+              </div>
+              <h3 class="font-serif text-[2rem] leading-[1.1] text-ink mb-3">
+                Diseño &amp; Identidad
+              </h3>
+              <p class="text-[0.93rem] leading-[1.68] text-ink/75 font-light">
+                Artes, carruseles y materiales gráficos con una línea visual coherente que hace reconocible a tu marca.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-[0.72rem] uppercase tracking-[0.16em] text-ink/55">
+              <span>Branding · Social Design</span>
+              <span>✦</span>
+            </div>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article class="service-card reveal reveal-delay-1 bg-cream border border-ink/20 rounded-editorial p-7 sm:p-8 flex flex-col justify-between min-h-[260px]">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-ink/20 text-xs font-semibold text-ink">
+                  02
+                </span>
+                <svg class="service-sparkle w-6 h-6 text-ink/80" aria-hidden="true">
+                  <use href="#etereo-sparkle"></use>
+                </svg>
+              </div>
+              <h3 class="font-serif text-[2rem] leading-[1.1] text-ink mb-3">
+                Video &amp; Dron
+              </h3>
+              <p class="text-[0.93rem] leading-[1.68] text-ink/75 font-light">
+                Reels, TikToks y tomas aéreas diseñadas para retener atención desde el primer segundo.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-[0.72rem] uppercase tracking-[0.16em] text-ink/55">
+              <span>Reels · Tomas Aéreas</span>
+              <span>✦</span>
+            </div>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="service-card reveal reveal-delay-2 bg-cream border border-ink/20 rounded-editorial p-7 sm:p-8 flex flex-col justify-between min-h-[260px] md:col-span-2 lg:col-span-1">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-ink/20 text-xs font-semibold text-ink">
+                  03
+                </span>
+                <svg class="service-sparkle w-6 h-6 text-ink/80" aria-hidden="true">
+                  <use href="#etereo-sparkle"></use>
+                </svg>
+              </div>
+              <h3 class="font-serif text-[2rem] leading-[1.1] text-ink mb-3">
+                Contenido &amp; Estrategia
+              </h3>
+              <p class="text-[0.93rem] leading-[1.68] text-ink/75 font-light">
+                Planeación editorial, guiones y copys para que tus redes tengan propósito y no solo relleno.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-[0.72rem] uppercase tracking-[0.16em] text-ink/55">
+              <span>Editorial · Copywriting</span>
+              <span>✦</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Fila inferior: 2 tarjetas centradas en desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-5 sm:mt-6 lg:max-w-[68%] lg:mx-auto">
+
+          <!-- Servicio 4 -->
+          <article class="service-card reveal reveal-delay-1 bg-cream border border-ink/20 rounded-editorial p-7 sm:p-8 flex flex-col justify-between min-h-[260px]">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-ink/20 text-xs font-semibold text-ink">
+                  04
+                </span>
+                <svg class="service-sparkle w-6 h-6 text-ink/80" aria-hidden="true">
+                  <use href="#etereo-sparkle"></use>
+                </svg>
+              </div>
+              <h3 class="font-serif text-[2rem] leading-[1.1] text-ink mb-3">
+                Marketing &amp; Campañas
+              </h3>
+              <p class="text-[0.93rem] leading-[1.68] text-ink/75 font-light">
+                Pauta en Meta, TikTok y YouTube enfocada en resultados reales: mensajes, reservas y ventas.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-[0.72rem] uppercase tracking-[0.16em] text-ink/55">
+              <span>Meta · TikTok · YouTube</span>
+              <span>✦</span>
+            </div>
+          </article>
+
+          <!-- Servicio 5 -->
+          <article class="service-card reveal reveal-delay-2 bg-ink text-cream border border-ink rounded-editorial p-7 sm:p-8 flex flex-col justify-between min-h-[260px]">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-cream/25 text-xs font-semibold text-lime">
+                  05
+                </span>
+                <svg class="service-sparkle w-6 h-6 text-lime" aria-hidden="true">
+                  <use href="#etereo-sparkle"></use>
+                </svg>
+              </div>
+              <h3 class="font-serif text-[2rem] leading-[1.1] text-cream mb-3">
+                Sitios Web &amp; Landing Pages
+              </h3>
+              <p class="text-[0.93rem] leading-[1.68] text-cream/80 font-light">
+                Páginas rápidas, responsivas y diseñadas para convertir visitas en mensajes, reservas o ventas —listas para conectar con tus campañas.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-cream/15 flex items-center justify-between text-[0.72rem] uppercase tracking-[0.16em] text-lime/90">
+              <span>UI/UX · Conversión</span>
+              <span>✦</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. PORTAFOLIO (#portafolio) — Galería visual filtrable + Lightbox
+    ========================================================== -->
+    <section id="portafolio" class="py-20 sm:py-28 border-t border-ink/10 relative overflow-x-clip">
+      <!-- Curva orgánica sutil de fondo -->
+      <svg class="pointer-events-none absolute top-24 -right-32 w-[560px] h-[560px] opacity-[0.06] text-lavender" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+        <path d="M40 380 C160 120, 320 420, 460 110" stroke="currentColor" stroke-width="3" />
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
+
+        <!-- Encabezado -->
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
+          <div class="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.2em] text-ink/60 font-medium mb-4">
+            <svg class="w-3.5 h-3.5 text-lavender sparkle-scroll" data-speed="0.09"><use href="#etereo-sparkle"></use></svg>
+            <span>Selección curada</span>
+          </div>
+          <h2 class="font-serif text-[2.8rem] sm:text-[3.8rem] lg:text-[4.25rem] leading-[1.03] text-ink font-normal">
+            Trabajo que <em class="italic">habla</em> por sí solo.
+          </h2>
+          <p class="mt-4 text-[0.98rem] sm:text-[1.05rem] text-ink/70 font-light leading-relaxed">
+            Una muestra de dirección visual, contenido para redes, fotografía y tomas aéreas con dron.
+          </p>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10 sm:mb-12 reveal reveal-delay-1" role="tablist" aria-label="Filtrar proyectos del portafolio">
+          <button type="button" class="portfolio-filter rounded-full px-5 py-2 text-[0.84rem] font-medium border border-ink bg-ink text-cream transition-all duration-300" data-filter="all" aria-pressed="true">
+            Todos
+          </button>
+          <button type="button" class="portfolio-filter rounded-full px-5 py-2 text-[0.84rem] font-medium border border-ink/20 bg-cream text-ink hover:border-ink transition-all duration-300" data-filter="diseno" aria-pressed="false">
+            Diseño &amp; RRSS
+          </button>
+          <button type="button" class="portfolio-filter rounded-full px-5 py-2 text-[0.84rem] font-medium border border-ink/20 bg-cream text-ink hover:border-ink transition-all duration-300" data-filter="fotografia" aria-pressed="false">
+            Fotografía
+          </button>
+          <button type="button" class="portfolio-filter rounded-full px-5 py-2 text-[0.84rem] font-medium border border-ink/20 bg-cream text-ink hover:border-ink transition-all duration-300" data-filter="dron" aria-pressed="false">
+            Dron &amp; Aéreo
+          </button>
+        </div>
+
+        <!-- Grid visual responsivo 3x3 (1 col móvil, 2 tablet, 3 desktop) -->
+        <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+          <!-- Item 1: Diseño & RRSS -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal" data-category="diseno" data-src="./assets/img/portfolio-rooftops.jpg" data-title="Mejores Rooftops Mérida" data-label="Diseño &amp; RRSS">
+            <img src="./assets/img/portfolio-rooftops.jpg" alt="Diseño editorial para redes sociales: Mejores Rooftops para ver el atardecer en Mérida" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lime text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Diseño &amp; RRSS
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Mejores Rooftops Mérida</p>
+            </div>
+          </button>
+
+          <!-- Item 2: Dron & Aéreo -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-1" data-category="dron" data-src="./assets/img/portfolio-costa-dron.jpg" data-title="Costa Yucateca — Toma Aérea" data-label="Dron &amp; Aéreo">
+            <img src="./assets/img/portfolio-costa-dron.jpg" alt="Fotografía aérea con dron de la costa y muelle" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lavender text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Dron &amp; Aéreo
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Costa Yucateca — Toma Aérea</p>
+            </div>
+          </button>
+
+          <!-- Item 3: Diseño & RRSS -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-2" data-category="diseno" data-src="./assets/img/portfolio-pantone-pasta.jpg" data-title="Magia e Pasta — Pantone" data-label="Diseño &amp; RRSS">
+            <img src="./assets/img/portfolio-pantone-pasta.jpg" alt="Arte editorial para restaurante: Magia e Pasta estilo Pantone" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lime text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Diseño &amp; RRSS
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Magia e Pasta — Pantone</p>
+            </div>
+          </button>
+
+          <!-- Item 4: Fotografía -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal" data-category="fotografia" data-src="./assets/img/portfolio-cafe-turco.jpg" data-title="Fotografía de Producto" data-label="Fotografía">
+            <img src="./assets/img/portfolio-cafe-turco.jpg" alt="Fotografía editorial de producto con iluminación cálida" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-cream text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Fotografía
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Fotografía de Producto</p>
+            </div>
+          </button>
+
+          <!-- Item 5: Diseño & RRSS (Vans Floral — pág. 8) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-1" data-category="diseno" data-src="./assets/img/portfolio-vans-floral.jpg" data-title="Vans — Campaña Floral" data-label="Diseño &amp; RRSS">
+            <img src="./assets/img/portfolio-vans-floral.jpg" alt="Diseño de campaña para redes sociales Vans Floral sobre fondo rojo" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lime text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Diseño &amp; RRSS
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Vans — Campaña Floral</p>
+            </div>
+          </button>
+
+          <!-- Item 6: Dron & Aéreo -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-2" data-category="dron" data-src="./assets/img/portfolio-hacienda-dron.jpg" data-title="Arquitectura Histórica — Dron" data-label="Dron &amp; Aéreo">
+            <img src="./assets/img/portfolio-hacienda-dron.jpg" alt="Toma aérea con dron de arquitectura histórica rodeada de selva" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lavender text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Dron &amp; Aéreo
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Arquitectura Histórica — Dron</p>
+            </div>
+          </button>
+
+          <!-- Item 7: Diseño & RRSS (Huerto Urbano — pág. 9) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal" data-category="diseno" data-src="./assets/img/portfolio-huerto-urbano.jpg" data-title="Gran Plaza — Huerto Urbano" data-label="Diseño &amp; RRSS">
+            <img src="./assets/img/portfolio-huerto-urbano.jpg" alt="Infografía ilustrada para Gran Plaza: ¿Cómo hacer un huerto urbano?" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lime text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Diseño &amp; RRSS
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Gran Plaza — Huerto Urbano</p>
+            </div>
+          </button>
+
+          <!-- Item 8: Diseño & RRSS (Spa Day Kalan — pág. 9) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-1" data-category="diseno" data-src="./assets/img/portfolio-spa-kalan.jpg" data-title="Spa Day with Kalan — Ésen" data-label="Diseño &amp; RRSS">
+            <img src="./assets/img/portfolio-spa-kalan.jpg" alt="Arte promocional para Spa Day with Kalan by Ésen" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lime text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Diseño &amp; RRSS
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Spa Day with Kalan — Ésen</p>
+            </div>
+          </button>
+
+          <!-- Item 9: Diseño & RRSS (Gran Museo del Mundo Maya — pág. 9) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-2" data-category="diseno" data-src="./assets/img/portfolio-mundo-maya.jpg" data-title="Gran Museo del Mundo Maya" data-label="Diseño &amp; RRSS">
+            <img src="./assets/img/portfolio-mundo-maya.jpg" alt="Post editorial FEMESS: Recomendación Gran Museo del Mundo Maya" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lime text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Diseño &amp; RRSS
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Gran Museo del Mundo Maya</p>
+            </div>
+          </button>
+
+          <!-- Item 10: Fotografía -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal" data-category="fotografia" data-src="./assets/img/portfolio-tote-bag.jpg" data-title="Lifestyle &amp; Merch" data-label="Fotografía">
+            <img src="./assets/img/portfolio-tote-bag.jpg" alt="Fotografía lifestyle de tote bag rayada azul y blanco" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-cream text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Fotografía
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Lifestyle &amp; Merch</p>
+            </div>
+          </button>
+
+          <!-- Item 11: Diseño & RRSS (Ésen Navidad — pág. 8) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-1" data-category="diseno" data-src="./assets/img/portfolio-esen-navidad.jpg" data-title="Ésen — Campaña Navidad" data-label="Diseño &amp; RRSS">
+            <img src="./assets/img/portfolio-esen-navidad.jpg" alt="Gráfico promocional de temporada navideña para Ésen" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lime text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Diseño &amp; RRSS
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Ésen — Campaña Navidad</p>
+            </div>
+          </button>
+
+          <!-- Item 12: Diseño & RRSS (Ésen Año Nuevo — pág. 9) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-2" data-category="diseno" data-src="./assets/img/portfolio-esen-anio-nuevo.jpg" data-title="Ésen — Feliz Año Nuevo" data-label="Diseño &amp; RRSS">
+            <img src="./assets/img/portfolio-esen-anio-nuevo.jpg" alt="Diseño de temporada Feliz Año Nuevo para Ésen" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lime text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Diseño &amp; RRSS
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Ésen — Feliz Año Nuevo</p>
+            </div>
+          </button>
+
+          <!-- Item 13: Diseño & RRSS -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal" data-category="diseno" data-src="./assets/img/portfolio-catavento.jpg" data-title="Catavento Residencial" data-label="Diseño &amp; RRSS">
+            <img src="./assets/img/portfolio-catavento.jpg" alt="Gráfico editorial para desarrollo inmobiliario Catavento" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lime text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Diseño &amp; RRSS
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Catavento Residencial</p>
+            </div>
+          </button>
+
+          <!-- Item 14: Fotografía (Interiorismo Hotel — pág. 10) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-1" data-category="fotografia" data-src="./assets/img/portfolio-interior-hotel.jpg" data-title="Interiorismo &amp; Luz" data-label="Fotografía">
+            <img src="./assets/img/portfolio-interior-hotel.jpg" alt="Fotografía de interiorismo con luz cálida y mural decorativo" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-cream text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Fotografía
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Interiorismo &amp; Luz</p>
+            </div>
+          </button>
+
+          <!-- Item 15: Fotografía (Alberca & Hospitalidad — pág. 10) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-2" data-category="fotografia" data-src="./assets/img/portfolio-alberca-lifestyle.jpg" data-title="Alberca &amp; Hospitalidad" data-label="Fotografía">
+            <img src="./assets/img/portfolio-alberca-lifestyle.jpg" alt="Fotografía lifestyle de hospitalidad en alberca" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-cream text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Fotografía
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Alberca &amp; Hospitalidad</p>
+            </div>
+          </button>
+
+          <!-- Item 16: Fotografía (Corredor Colonial — pág. 11) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal" data-category="fotografia" data-src="./assets/img/portfolio-corredor-editorial.jpg" data-title="Corredor Colonial" data-label="Fotografía">
+            <img src="./assets/img/portfolio-corredor-editorial.jpg" alt="Fotografía editorial de mujer con sombrero en corredor de hacienda" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-cream text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Fotografía
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Corredor Colonial</p>
+            </div>
+          </button>
+
+          <!-- Item 17: Fotografía (Gastronomía Editorial — pág. 11) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-1" data-category="fotografia" data-src="./assets/img/portfolio-taco-gastro.jpg" data-title="Gastronomía Editorial" data-label="Fotografía">
+            <img src="./assets/img/portfolio-taco-gastro.jpg" alt="Fotografía gastronómica de taco artesanal con salsas" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-cream text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Fotografía
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Gastronomía Editorial</p>
+            </div>
+          </button>
+
+          <!-- Item 18: Dron & Aéreo (Henequenal — pág. 11) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-2" data-category="dron" data-src="./assets/img/portfolio-henequen-dron.jpg" data-title="Henequenal — Vista Aérea" data-label="Dron &amp; Aéreo">
+            <img src="./assets/img/portfolio-henequen-dron.jpg" alt="Toma aérea con dron de plantación y secado de henequén en Yucatán" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lavender text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Dron &amp; Aéreo
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Henequenal — Vista Aérea</p>
+            </div>
+          </button>
+
+          <!-- Item 19: Dron & Aéreo (Arquitectura Moderna — pág. 11) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal" data-category="dron" data-src="./assets/img/portfolio-arquitectura-curva-dron.jpg" data-title="Arquitectura Moderna — Dron" data-label="Dron &amp; Aéreo">
+            <img src="./assets/img/portfolio-arquitectura-curva-dron.jpg" alt="Toma aérea con dron de edificio blanco de arquitectura curva" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lavender text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Dron &amp; Aéreo
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Arquitectura Moderna — Dron</p>
+            </div>
+          </button>
+
+          <!-- Item 20: Dron & Aéreo (Hacienda San Eduardo — pág. 11) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-1" data-category="dron" data-src="./assets/img/portfolio-hacienda-eduardo-dron.jpg" data-title="Hacienda San Eduardo — Dron" data-label="Dron &amp; Aéreo">
+            <img src="./assets/img/portfolio-hacienda-eduardo-dron.jpg" alt="Toma aérea con dron de Hacienda San Eduardo con pareja al frente" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lavender text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Dron &amp; Aéreo
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Hacienda San Eduardo — Dron</p>
+            </div>
+          </button>
+
+          <!-- Item 21: Dron & Aéreo (Muelle & Velero — pág. 11) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal reveal-delay-2" data-category="dron" data-src="./assets/img/portfolio-muelle-velero-dron.jpg" data-title="Muelle &amp; Velero — Dron" data-label="Dron &amp; Aéreo">
+            <img src="./assets/img/portfolio-muelle-velero-dron.jpg" alt="Toma aérea con dron de velero y muelle sobre mar turquesa" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lavender text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Dron &amp; Aéreo
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Muelle &amp; Velero — Dron</p>
+            </div>
+          </button>
+
+          <!-- Item 22: Dron & Aéreo (Desarrollo Urbano — pág. 11) -->
+          <button type="button" class="portfolio-card group relative aspect-square rounded-[1.5rem] overflow-hidden border border-ink/15 bg-charcoal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt reveal" data-category="dron" data-src="./assets/img/portfolio-desarrollo-urbano-dron.jpg" data-title="Desarrollo Urbano — Dron" data-label="Dron &amp; Aéreo">
+            <img src="./assets/img/portfolio-desarrollo-urbano-dron.jpg" alt="Toma aérea con dron de complejo comercial y vialidad urbana" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+              <span class="inline-flex w-fit items-center rounded-full bg-lavender text-ink text-[0.68rem] font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-2">
+                Dron &amp; Aéreo
+              </span>
+              <p class="font-serif text-[1.6rem] leading-tight text-cream">Desarrollo Urbano — Dron</p>
+            </div>
+          </button>
+
+        </div>
+
+        <p class="text-center text-[0.8rem] text-ink/50 mt-8">
+          Haz clic en cualquier proyecto para verlo en grande.
+        </p>
+
+      </div>
+
+      <!-- Lightbox Modal -->
+      <div id="portfolio-lightbox" class="fixed inset-0 z-[70] hidden items-center justify-center bg-ink/92 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <button id="lightbox-close" type="button" aria-label="Cerrar vista ampliada" class="absolute top-5 right-5 sm:top-7 sm:right-7 w-11 h-11 rounded-full bg-cream/10 border border-cream/25 text-cream flex items-center justify-center hover:bg-lime hover:text-ink hover:border-lime transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+
+        <button id="lightbox-prev" type="button" aria-label="Proyecto anterior" class="hidden sm:flex absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-cream/10 border border-cream/25 text-cream items-center justify-center hover:bg-cream hover:text-ink transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+
+        <figure class="max-w-3xl w-full flex flex-col items-center">
+          <div class="w-full max-h-[75vh] rounded-[1.5rem] overflow-hidden bg-charcoal border border-cream/15 shadow-2xl flex items-center justify-center">
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[75vh] object-contain" />
+          </div>
+          <figcaption class="mt-4 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-4 text-center">
+            <span id="lightbox-label" class="rounded-full bg-lime text-ink text-[0.7rem] font-semibold uppercase tracking-[0.14em] px-3 py-1"></span>
+            <span id="lightbox-title" class="font-serif italic text-[1.6rem] sm:text-[1.9rem] leading-none text-cream"></span>
+          </figcaption>
+        </figure>
+
+        <button id="lightbox-next" type="button" aria-label="Siguiente proyecto" class="hidden sm:flex absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-cream/10 border border-cream/25 text-cream items-center justify-center hover:bg-cream hover:text-ink transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. PAQUETES (#paquetes) — 3 principales + 1 horizontal Web
+    ========================================================== -->
+    <section id="paquetes" class="py-20 sm:py-28 border-t border-ink/10 relative">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        <!-- Encabezado -->
+        <div class="text-center max-w-2xl mx-auto mb-14 sm:mb-16 reveal">
+          <div class="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.2em] text-ink/60 font-medium mb-4">
+            <svg class="w-3.5 h-3.5 text-ink"><use href="#etereo-isotipo"></use></svg>
+            <span>Planes e Inversión</span>
+          </div>
+          <h2 class="font-serif text-[2.8rem] sm:text-[3.8rem] lg:text-[4.25rem] leading-[1.03] text-ink font-normal">
+            Soluciones a tu <em class="italic">ritmo</em>.
+          </h2>
+          <p class="mt-4 text-[0.98rem] sm:text-[1.05rem] text-ink/70 font-light leading-relaxed">
+            Elige el punto de partida ideal para tu marca. Sin letras chiquitas ni contratos forzosos.
+          </p>
+        </div>
+
+        <!-- Grid superior: 3 paquetes principales -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+          <!-- PAQUETE 1: Esencia -->
+          <article class="reveal bg-cream border border-ink/20 rounded-editorial p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-ink hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="text-[0.72rem] uppercase tracking-[0.18em] text-ink/60 font-medium">
+                  Presencia Digital
+                </span>
+                <svg class="w-5 h-5 text-ink/70" aria-hidden="true"><use href="#etereo-sparkle"></use></svg>
+              </div>
+
+              <h3 class="font-serif text-[2.3rem] leading-none text-ink">Esencia</h3>
+              <p class="mt-3 text-[0.9rem] text-ink/70 font-light">
+                Para ordenar tu imagen y dejar de improvisar en redes.
+              </p>
+
+              <div class="mt-6 pb-6 border-b border-ink/12">
+                <p class="text-[1.45rem] sm:text-[1.55rem] font-semibold tracking-tight text-ink">
+                  $8,500 – $12,000
+                </p>
+                <p class="text-xs text-ink/60 mt-1">MXN / mes</p>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-[0.89rem] text-ink/85 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>1 calendario mensual</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>8 posts/carruseles (hasta 5 slides c/u)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>4 Reels/TikToks</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>8–12 sets de Stories</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>Copywriting y programación</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>2 rondas de cambios por entrega</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>Reporte básico mensual</span>
+                </li>
+              </ul>
+
+              <p class="mt-6 text-[0.76rem] leading-relaxed text-ink/55 italic border-l-2 border-ink/20 pl-3">
+                Community Management opcional desde +$3,500 MXN/mes (horario hábil).
+              </p>
+            </div>
+
+            <button type="button" data-select-package="Esencia" class="mt-8 w-full inline-flex items-center justify-center rounded-full border border-ink bg-transparent text-ink text-[0.9rem] font-medium py-3.5 px-6 transition-all duration-300 hover:bg-ink hover:text-cream">
+              Cotizar Esencia
+            </button>
+          </article>
+
+          <!-- PAQUETE 2: Impulso (DESTACADO) -->
+          <article class="reveal reveal-delay-1 relative bg-ink text-cream border border-ink rounded-editorial p-7 sm:p-8 flex flex-col justify-between shadow-[0_28px_60px_-24px_rgba(18,18,18,0.45)] lg:-my-3 lg:py-10">
+            <!-- Destello lila decorativo sutil -->
+            <svg class="w-8 h-8 text-lavender/90 absolute top-7 right-7 sparkle-scroll" data-speed="0.1" aria-hidden="true">
+              <use href="#etereo-sparkle"></use>
+            </svg>
+
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-5 pr-10">
+                <span class="inline-flex items-center rounded-full bg-lime text-ink text-[0.72rem] font-semibold px-3.5 py-1 tracking-wide">
+                  Más popular
+                </span>
+                <span class="text-[0.72rem] uppercase tracking-[0.18em] text-cream/65 font-medium">
+                  Contenido + Pauta
+                </span>
+              </div>
+
+              <h3 class="font-serif text-[2.5rem] leading-none text-cream">Impulso</h3>
+              <p class="mt-3 text-[0.9rem] text-cream/75 font-light">
+                Para escalar tus ventas con contenido y publicidad medible.
+              </p>
+
+              <div class="mt-6 pb-6 border-b border-cream/15">
+                <p class="text-[1.5rem] sm:text-[1.6rem] font-semibold tracking-tight text-lime">
+                  $16,000 – $24,000
+                </p>
+                <p class="text-xs text-cream/65 mt-1">MXN / mes</p>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-[0.89rem] text-cream/90 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lime font-bold leading-5">✦</span>
+                  <span>1 calendario integral (orgánico + pauta)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lime font-bold leading-5">✦</span>
+                  <span>12 posts/carruseles</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lime font-bold leading-5">✦</span>
+                  <span>6 Reels/TikToks enfocados en retención</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lime font-bold leading-5">✦</span>
+                  <span>4–6 creatividades extra para Ads</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lime font-bold leading-5">✦</span>
+                  <span>Gestión en 1 a 2 plataformas (Meta/TikTok/YouTube)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lime font-bold leading-5">✦</span>
+                  <span>Copywriting y pruebas A/B</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lime font-bold leading-5">✦</span>
+                  <span>2 rondas de cambios</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lime font-bold leading-5">✦</span>
+                  <span>Reporte ejecutivo mensual + llamada de 30 min</span>
+                </li>
+              </ul>
+
+              <p class="mt-6 text-[0.76rem] leading-relaxed text-cream/60 italic border-l-2 border-lime/60 pl-3">
+                No incluye presupuesto de pauta. Community Management opcional desde +$3,500 MXN/mes.
+              </p>
+            </div>
+
+            <button type="button" data-select-package="Impulso" class="mt-8 w-full inline-flex items-center justify-center rounded-full bg-lime text-ink text-[0.9rem] font-semibold py-3.5 px-6 transition-all duration-300 hover:bg-cream hover:-translate-y-0.5">
+              Cotizar Impulso
+            </button>
+          </article>
+
+          <!-- PAQUETE 3: Producción & Dron -->
+          <article class="reveal reveal-delay-2 bg-cream border border-ink/20 rounded-editorial p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-ink hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="text-[0.72rem] uppercase tracking-[0.18em] text-ink/60 font-medium">
+                  Proyecto puntual
+                </span>
+                <svg class="w-5 h-5 text-ink/70" aria-hidden="true"><use href="#etereo-sparkle"></use></svg>
+              </div>
+
+              <h3 class="font-serif text-[2.3rem] leading-none text-ink">Producción &amp; Dron</h3>
+              <p class="mt-3 text-[0.9rem] text-ink/70 font-light">
+                Para capturar la esencia de tu marca en un solo día de rodaje.
+              </p>
+
+              <div class="mt-6 pb-6 border-b border-ink/12">
+                <p class="text-[1.45rem] sm:text-[1.55rem] font-semibold tracking-tight text-ink">
+                  $12,000 – $22,000
+                </p>
+                <p class="text-xs text-ink/60 mt-1">MXN / proyecto</p>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-[0.89rem] text-ink/85 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>1 jornada de rodaje (4–6 hrs)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>25–35 fotos profesionales editadas</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>1 video principal Hero (45–90 seg)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>4–6 cortes verticales para Reels/Ads</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>6–8 clips aéreos con dron</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>2 rondas de cambios</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>Entrega en 7–10 días hábiles</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" data-select-package="Producción & Dron" class="mt-8 w-full inline-flex items-center justify-center rounded-full border border-ink bg-transparent text-ink text-[0.9rem] font-medium py-3.5 px-6 transition-all duration-300 hover:bg-ink hover:text-cream">
+              Cotizar Producción
+            </button>
+          </article>
+
+        </div>
+
+        <!-- 4to servicio puntual: Tarjeta horizontal ancha -->
+        <article class="reveal reveal-delay-1 mt-7 sm:mt-9 bg-cream border border-ink rounded-editorial p-7 sm:p-10 relative overflow-hidden">
+          <!-- Detalle decorativo sutil -->
+          <svg class="hidden md:block pointer-events-none absolute -right-12 -bottom-12 w-56 h-56 text-lavender/25" aria-hidden="true">
+            <use href="#etereo-sparkle"></use>
+          </svg>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+            <!-- Columna izquierda: Título y precio -->
+            <div class="lg:col-span-5">
+              <div class="inline-flex items-center gap-2 rounded-full bg-cobalt/10 text-cobalt text-[0.72rem] font-semibold uppercase tracking-[0.14em] px-3.5 py-1 mb-4">
+                <span>Proyecto puntual · Web</span>
+              </div>
+              <h3 class="font-serif text-[2.2rem] sm:text-[2.6rem] leading-[1.06] text-ink">
+                Landing Page / <em class="italic">Sitio Web</em>
+              </h3>
+              <p class="mt-3 text-[0.92rem] text-ink/75 font-light leading-relaxed">
+                Para que tus campañas y clientes lleguen a una página que sí convierte.
+              </p>
+
+              <div class="mt-5 flex flex-col sm:flex-row lg:flex-col gap-2 sm:gap-5 lg:gap-2 text-[0.88rem] font-medium text-ink">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                  $7,500 – $15,000 MXN <span class="text-ink/55 font-normal">(Landing)</span>
+                </span>
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-ink"></span>
+                  $18,000 – $28,000+ MXN <span class="text-ink/55 font-normal">(Sitio completo)</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Columna central: Incluye -->
+            <div class="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-ink/12 pt-6 lg:pt-0 lg:pl-8">
+              <p class="text-[0.72rem] uppercase tracking-[0.18em] text-ink/55 font-medium mb-4">Incluye</p>
+              <ul class="space-y-2.5 text-[0.89rem] text-ink/85 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>Diseño UI/UX a medida (desktop + móvil)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>Copywriting básico persuasivo</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>Formulario / WhatsApp / agenda</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>SEO básico y velocidad optimizada</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cobalt font-bold leading-5">✦</span>
+                  <span>2 rondas de cambios</span>
+                </li>
+              </ul>
+              <p class="mt-4 text-[0.76rem] text-ink/55 italic">
+                El costo de dominio y hosting corre por cuenta del cliente.
+              </p>
+            </div>
+
+            <!-- Columna derecha: CTA -->
+            <div class="lg:col-span-2 flex lg:justify-end">
+              <button type="button" data-select-package="Landing / Sitio Web" class="w-full lg:w-auto inline-flex items-center justify-center rounded-full bg-ink text-cream text-[0.9rem] font-medium px-7 py-3.5 whitespace-nowrap transition-all duration-300 hover:bg-cobalt hover:-translate-y-0.5">
+                Cotizar Web
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. CÓMO TRABAJAMOS (#proceso) — 3 pasos horizontales
+    ========================================================== -->
+    <section id="proceso" class="py-20 sm:py-28 bg-ink text-cream relative overflow-x-clip">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        <!-- Encabezado -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16 reveal">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.2em] text-lime font-medium mb-4">
+              <svg class="w-3.5 h-3.5 text-lime"><use href="#etereo-sparkle"></use></svg>
+              <span>Proceso claro</span>
+            </div>
+            <h2 class="font-serif text-[2.8rem] sm:text-[3.8rem] leading-[1.03] text-cream font-normal">
+              Cómo <em class="italic text-lime">trabajamos</em>.
+            </h2>
+          </div>
+          <p class="text-[0.95rem] text-cream/70 font-light max-w-sm leading-relaxed">
+            Tres pasos simples para pasar de una idea a una marca que conecta y vende.
+          </p>
+        </div>
+
+        <!-- 3 pasos numerados -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 relative">
+          <!-- Línea conectora sutil en desktop -->
+          <div class="hidden md:block absolute top-9 left-8 right-8 h-[1px] bg-cream/15 pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Paso 01 -->
+          <div class="reveal relative bg-charcoal/80 border border-cream/12 rounded-editorial p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-cream text-ink font-serif text-2xl italic mb-7 relative z-10">
+                01
+              </div>
+              <h3 class="font-serif text-[1.95rem] leading-tight text-cream mb-3">
+                Nos cuentas tu idea
+              </h3>
+              <p class="text-[0.93rem] leading-[1.68] text-cream/75 font-light">
+                Llenas el formulario o nos escribes por WhatsApp y agendamos una breve llamada.
+              </p>
+            </div>
+            <span class="mt-7 text-lavender text-sm" aria-hidden="true">✦</span>
+          </div>
+
+          <!-- Paso 02 -->
+          <div class="reveal reveal-delay-1 relative bg-charcoal/80 border border-cream/12 rounded-editorial p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-lime text-ink font-serif text-2xl italic mb-7 relative z-10">
+                02
+              </div>
+              <h3 class="font-serif text-[1.95rem] leading-tight text-cream mb-3">
+                Armamos la propuesta
+              </h3>
+              <p class="text-[0.93rem] leading-[1.68] text-cream/75 font-light">
+                Definimos estrategia, entregables y un plan claro adaptado a tu presupuesto.
+              </p>
+            </div>
+            <span class="mt-7 text-lime text-sm" aria-hidden="true">✦</span>
+          </div>
+
+          <!-- Paso 03 -->
+          <div class="reveal reveal-delay-2 relative bg-charcoal/80 border border-cream/12 rounded-editorial p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-cobalt text-cream font-serif text-2xl italic mb-7 relative z-10">
+                03
+              </div>
+              <h3 class="font-serif text-[1.95rem] leading-tight text-cream mb-3">
+                Producimos y lanzamos
+              </h3>
+              <p class="text-[0.93rem] leading-[1.68] text-cream/75 font-light">
+                Ejecutamos el contenido y las campañas mientras te mostramos resultados claros cada mes.
+              </p>
+            </div>
+            <span class="mt-7 text-lavender text-sm" aria-hidden="true">✦</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. PREGUNTAS FRECUENTES (#faq) — Acordeón desplegable limpio
+    ========================================================== -->
+    <section id="faq" class="py-20 sm:py-28 border-t border-ink/10">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        <!-- Encabezado -->
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 reveal">
+          <div class="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.2em] text-ink/60 font-medium mb-4">
+            <svg class="w-3.5 h-3.5 text-lavender sparkle-scroll" data-speed="0.08"><use href="#etereo-sparkle"></use></svg>
+            <span>Dudas comunes</span>
+          </div>
+          <h2 class="font-serif text-[2.8rem] sm:text-[3.8rem] leading-[1.03] text-ink font-normal">
+            Preguntas <em class="italic">frecuentes</em>.
+          </h2>
+        </div>
+
+        <!-- Lista de acordeones (cerrados por defecto) -->
+        <div class="border-t border-ink/20 reveal reveal-delay-1" id="faq-list">
+
+          <!-- FAQ 1 -->
+          <div class="faq-item border-b border-ink/20" data-open="false">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-5 text-left focus:outline-none group" aria-expanded="false">
+              <span class="text-[1rem] sm:text-[1.08rem] font-medium text-ink group-hover:text-cobalt transition-colors">
+                1. ¿Los paquetes incluyen el presupuesto de publicidad (pauta)?
+              </span>
+              <span class="faq-icon flex-shrink-0 w-9 h-9 rounded-full border border-ink/25 flex items-center justify-center text-ink text-xl font-light leading-none" aria-hidden="true">
+                +
+              </span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="pb-6 pr-10 text-[0.94rem] leading-[1.72] text-ink/75 font-light">
+                  No. Nuestros honorarios cubren la estrategia, las creatividades y la optimización diaria de tus campañas. El presupuesto de pauta lo pagas tú directamente a Meta, TikTok o Google con tu tarjeta, lo que te da total transparencia y control sobre cada peso invertido.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item border-b border-ink/20" data-open="false">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-5 text-left focus:outline-none group" aria-expanded="false">
+              <span class="text-[1rem] sm:text-[1.08rem] font-medium text-ink group-hover:text-cobalt transition-colors">
+                2. ¿Incluyen responder mensajes y comentarios (Community Management)?
+              </span>
+              <span class="faq-icon flex-shrink-0 w-9 h-9 rounded-full border border-ink/25 flex items-center justify-center text-ink text-xl font-light leading-none" aria-hidden="true">
+                +
+              </span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="pb-6 pr-10 text-[0.94rem] leading-[1.72] text-ink/75 font-light">
+                  De forma base nos enfocamos en estrategia, diseño, video y campañas para que no pagues por lo que no necesitas. Si buscas que atendamos tus DMs, comentarios y canalicemos prospectos en horario hábil, puedes agregar el servicio de Community Management opcional desde +$3,500 MXN/mes en los planes Esencia e Impulso.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item border-b border-ink/20" data-open="false">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-5 text-left focus:outline-none group" aria-expanded="false">
+              <span class="text-[1rem] sm:text-[1.08rem] font-medium text-ink group-hover:text-cobalt transition-colors">
+                3. ¿Por qué no tienen un precio único publicado?
+              </span>
+              <span class="faq-icon flex-shrink-0 w-9 h-9 rounded-full border border-ink/25 flex items-center justify-center text-ink text-xl font-light leading-none" aria-hidden="true">
+                +
+              </span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="pb-6 pr-10 text-[0.94rem] leading-[1.72] text-ink/75 font-light">
+                  Porque no es lo mismo manejar un negocio local que escalar una marca con múltiples canales o un hotel boutique. Manejamos rangos transparentes y, tras una breve llamada, te enviamos una propuesta exacta adaptada a tus objetivos y volumen real —sin letras chiquitas ni costos ocultos.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item border-b border-ink/20" data-open="false">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-5 text-left focus:outline-none group" aria-expanded="false">
+              <span class="text-[1rem] sm:text-[1.08rem] font-medium text-ink group-hover:text-cobalt transition-colors">
+                4. ¿Manejan contratos forzosos a largo plazo?
+              </span>
+              <span class="faq-icon flex-shrink-0 w-9 h-9 rounded-full border border-ink/25 flex items-center justify-center text-ink text-xl font-light leading-none" aria-hidden="true">
+                +
+              </span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="pb-6 pr-10 text-[0.94rem] leading-[1.72] text-ink/75 font-light">
+                  No. Trabajamos mes a mes porque preferimos retenerte por resultados y no por un papel. Aunque el marketing y la pauta suelen mostrar su mejor rendimiento a partir del tercer mes, tienes total libertad de pausar o ajustar tu plan cuando lo necesites (solo te pedimos avisar con 15 días de anticipación).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item border-b border-ink/20" data-open="false">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-5 text-left focus:outline-none group" aria-expanded="false">
+              <span class="text-[1rem] sm:text-[1.08rem] font-medium text-ink group-hover:text-cobalt transition-colors">
+                5. ¿Qué pasa si quiero cambios en mis diseños o videos?
+              </span>
+              <span class="faq-icon flex-shrink-0 w-9 h-9 rounded-full border border-ink/25 flex items-center justify-center text-ink text-xl font-light leading-none" aria-hidden="true">
+                +
+              </span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="pb-6 pr-10 text-[0.94rem] leading-[1.72] text-ink/75 font-light">
+                  Cada entrega incluye 2 rondas de ajustes consolidadas para que todo quede exactamente como imaginas antes de publicar. Solo te pedimos centralizar tu feedback en un solo mensaje o documento para agilizar los tiempos y mantener tu calendario al día.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item border-b border-ink/20" data-open="false">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-5 text-left focus:outline-none group" aria-expanded="false">
+              <span class="text-[1rem] sm:text-[1.08rem] font-medium text-ink group-hover:text-cobalt transition-colors">
+                6. ¿Cuánto tarda en estar lista una landing page o sitio web, e incluye dominio y hosting?
+              </span>
+              <span class="faq-icon flex-shrink-0 w-9 h-9 rounded-full border border-ink/25 flex items-center justify-center text-ink text-xl font-light leading-none" aria-hidden="true">
+                +
+              </span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="pb-6 pr-10 text-[0.94rem] leading-[1.72] text-ink/75 font-light">
+                  Una landing page suele estar lista en 7 a 10 días hábiles, y un sitio web completo en 2 a 4 semanas (una vez que nos compartes tu logo, textos o referencias). Nuestros honorarios cubren únicamente el diseño, desarrollo y puesta en línea; el costo del dominio y del hosting corre por tu cuenta y se contrata directamente a tu nombre para que tengas el control total de tu sitio. Si no sabes cuál elegir, nosotros te asesoramos en todo el proceso técnico para dejarlo publicado y funcionando sin complicaciones.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. CAPTACIÓN Y CONTACTO (#contacto)
+    ========================================================== -->
+    <section id="contacto" class="py-20 sm:py-28 border-t border-ink/10 relative overflow-x-clip">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        <div class="reveal relative bg-cream border border-ink rounded-[2rem] p-7 sm:p-12 lg:p-14 shadow-[0_28px_60px_-28px_rgba(18,18,18,0.22)]">
+          <!-- Destello decorativo -->
+          <svg class="w-10 h-10 text-lavender absolute -top-5 -right-3 sm:-right-5 sparkle-scroll pointer-events-none" data-speed="0.12" aria-hidden="true">
+            <use href="#etereo-sparkle"></use>
+          </svg>
+
+          <!-- Encabezado -->
+          <div class="max-w-2xl mb-10">
+            <div class="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.2em] text-ink/60 font-medium mb-4">
+              <svg class="w-3.5 h-3.5 text-ink"><use href="#etereo-isotipo"></use></svg>
+              <span>Hablemos de tu marca</span>
+            </div>
+            <h2 class="font-serif text-[2.6rem] sm:text-[3.6rem] leading-[1.04] text-ink font-normal">
+              ¿Listo para darle otro <em class="italic">nivel</em> a tu marca?
+            </h2>
+            <p class="mt-4 text-[0.97rem] text-ink/70 font-light leading-relaxed">
+              Cuéntanos brevemente qué tienes en mente y te responderemos con una propuesta clara.
+            </p>
+          </div>
+
+          <!-- Formulario funcional -> WhatsApp -->
+          <form id="contact-form" class="space-y-6" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Nombre y empresa -->
+              <div>
+                <label for="nombre" class="block text-[0.82rem] font-medium text-ink mb-2">
+                  Nombre y empresa/marca <span class="text-cobalt">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  required
+                  placeholder="Ej. Ana López · Café Sol"
+                  class="w-full rounded-2xl border border-ink/25 bg-cream px-4 py-3.5 text-[0.92rem] text-ink placeholder:text-ink/40 focus:outline-none focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 transition" />
+              </div>
+
+              <!-- Instagram o sitio web -->
+              <div>
+                <label for="redes" class="block text-[0.82rem] font-medium text-ink mb-2">
+                  Instagram o sitio web
+                </label>
+                <input
+                  type="text"
+                  id="redes"
+                  name="redes"
+                  placeholder="Ej. @tumarca o tumarca.com"
+                  class="w-full rounded-2xl border border-ink/25 bg-cream px-4 py-3.5 text-[0.92rem] text-ink placeholder:text-ink/40 focus:outline-none focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 transition" />
+              </div>
+            </div>
+
+            <!-- Selector de servicio tipo pills -->
+            <div>
+              <span class="block text-[0.82rem] font-medium text-ink mb-3">
+                ¿Qué necesitas? <span class="text-cobalt">*</span>
+              </span>
+              <div class="flex flex-wrap gap-2.5" role="group" aria-label="Selecciona el servicio que te interesa">
+                <button type="button" class="service-pill rounded-full border border-ink/25 px-4 py-2 text-[0.84rem] font-medium text-ink hover:border-ink" data-service="Esencia" aria-pressed="false">
+                  Esencia
+                </button>
+                <button type="button" class="service-pill rounded-full border border-ink/25 px-4 py-2 text-[0.84rem] font-medium text-ink hover:border-ink" data-service="Impulso" aria-pressed="false">
+                  Impulso
+                </button>
+                <button type="button" class="service-pill rounded-full border border-ink/25 px-4 py-2 text-[0.84rem] font-medium text-ink hover:border-ink" data-service="Producción & Dron" aria-pressed="false">
+                  Producción &amp; Dron
+                </button>
+                <button type="button" class="service-pill rounded-full border border-ink/25 px-4 py-2 text-[0.84rem] font-medium text-ink hover:border-ink" data-service="Landing / Sitio Web" aria-pressed="false">
+                  Landing / Sitio Web
+                </button>
+                <button type="button" class="service-pill rounded-full border border-ink/25 px-4 py-2 text-[0.84rem] font-medium text-ink hover:border-ink" data-service="Otro" aria-pressed="false">
+                  Otro
+                </button>
+              </div>
+              <input type="hidden" id="servicio-seleccionado" name="servicio" value="" />
+            </div>
+
+            <!-- Objetivo -->
+            <div>
+              <label for="objetivo" class="block text-[0.82rem] font-medium text-ink mb-2">
+                Cuéntanos brevemente tu objetivo <span class="text-cobalt">*</span>
+              </label>
+              <textarea
+                id="objetivo"
+                name="objetivo"
+                rows="4"
+                required
+                placeholder="Ej. Quiero mejorar la imagen de mi marca en Instagram, grabar un video con dron y lanzar una campaña para generar reservas..."
+                class="w-full rounded-2xl border border-ink/25 bg-cream px-4 py-3.5 text-[0.92rem] text-ink placeholder:text-ink/40 focus:outline-none focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 transition resize-y"></textarea>
+            </div>
+
+            <!-- Mensaje de error / estado -->
+            <p id="form-feedback" class="hidden text-[0.85rem] font-medium text-cobalt" role="alert"></p>
+
+            <!-- Botón principal + enlace secundario de correo -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink text-cream text-[0.94rem] font-medium px-8 py-4 transition-all duration-300 hover:bg-cobalt hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-12px_rgba(15,43,255,0.55)]">
+                <!-- Icono WhatsApp -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.21c-.24.68-1.42 1.31-1.96 1.39-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.39-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+                </svg>
+                <span>Enviar por WhatsApp</span>
+              </button>
+
+              <!-- TODO: Reemplaza hola@etereoagencia.com por tu correo real -->
+              <a
+                href="mailto:hola@etereoagencia.com?subject=Cotizaci%C3%B3n%20de%20proyecto%20—%20Et%C3%A9reo"
+                class="inline-flex items-center justify-center sm:justify-start gap-2 text-[0.9rem] text-ink/75 hover:text-cobalt underline underline-offset-4 decoration-ink/25 hover:decoration-cobalt transition-colors px-2 py-2">
+                <span>O escríbenos a hola@etereoagencia.com</span>
+              </a>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       11. FOOTER — Minimalista en Negro tinta (#121212)
+  ========================================================== -->
+  <footer class="bg-ink text-cream pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-cream/15">
+        <!-- Marca -->
+        <a href="#inicio" class="flex items-center gap-2.5 group">
+          <svg class="w-7 h-7 text-cream transition-transform duration-500 group-hover:rotate-45" aria-hidden="true">
+            <use href="#etereo-isotipo"></use>
+          </svg>
+          <span class="font-serif italic text-[2rem] leading-none text-cream">
+            Etéreo
+          </span>
+        </a>
+
+        <!-- Enlaces rápidos -->
+        <nav class="flex flex-wrap items-center gap-x-7 gap-y-3 text-[0.875rem] text-cream/75" aria-label="Enlaces del pie de página">
+          <a href="#servicios" class="hover:text-lime transition-colors">Servicios</a>
+          <a href="#demo-reel" class="hover:text-lime transition-colors">Demo Reel</a>
+          <a href="#portafolio" class="hover:text-lime transition-colors">Portafolio</a>
+          <a href="#paquetes" class="hover:text-lime transition-colors">Paquetes</a>
+          <a href="#faq" class="hover:text-lime transition-colors">FAQ</a>
+          <a href="#contacto" class="hover:text-lime transition-colors">Contacto</a>
+        </nav>
+
+        <!-- Iconos sociales (Instagram + Correo) -->
+        <div class="flex items-center gap-3">
+          <!-- TODO: Reemplaza la URL de Instagram por tu perfil real -->
+          <a href="https://instagram.com/etereo.agencia" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Etéreo" class="w-10 h-10 rounded-full border border-cream/20 flex items-center justify-center text-cream hover:bg-lavender hover:text-ink hover:border-lavender transition-all duration-300">
+            <svg class="w-4.5 h-4.5 w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <!-- TODO: Reemplaza por tu correo real -->
+          <a href="mailto:hola@etereoagencia.com" aria-label="Correo de Etéreo" class="w-10 h-10 rounded-full border border-cream/20 flex items-center justify-center text-cream hover:bg-lime hover:text-ink hover:border-lime transition-all duration-300">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-[0.8rem] text-cream/55">
+        <p>© 2026 Etéreo. Todos los derechos reservados.</p>
+        <p class="flex items-center gap-2">
+          <span>Diseño, video, dron, marketing &amp; web</span>
+          <span class="text-lavender" aria-hidden="true">✦</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT VANILLA LIMPIO Y OPTIMIZADO
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         CONFIGURACIÓN RÁPIDA DE CONTACTO
+         Reemplaza el número placeholder por tu WhatsApp real
+         en formato internacional SIN espacios, guiones ni "+".
+         Ejemplo México (52 + 10 dígitos): "5215512345678"
+      --------------------------------------------------------- */
+      const WHATSAPP_NUMBER = '5215532474200'; // WhatsApp México (+52 1 55 3247 4200)
+
+      /* ---------------------------------------------------------
+         1. NAVBAR STICKY CON CAMBIO DE FONDO EN SCROLL
+      --------------------------------------------------------- */
+      const navbar = document.getElementById('navbar');
+      const handleNavbarScroll = () => {
+        if (window.scrollY > 24) {
+          navbar.classList.add('navbar-scrolled');
+        } else {
+          navbar.classList.remove('navbar-scrolled');
+        }
+      };
+      window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+      handleNavbarScroll();
+
+      /* ---------------------------------------------------------
+         2. MENÚ HAMBURGUESA MÓVIL
+      --------------------------------------------------------- */
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      const setMenuOpen = (isOpen) => {
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileMenu.classList.toggle('menu-open', isOpen);
+        mobileMenu.classList.toggle('menu-closed', !isOpen);
+        iconHamburger.classList.toggle('hidden', isOpen);
+        iconClose.classList.toggle('hidden', !isOpen);
+      };
+
+      menuToggle.addEventListener('click', () => {
+        const currentlyOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!currentlyOpen);
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      /* ---------------------------------------------------------
+         3. ANIMACIONES FADE-UP CON INTERSECTION OBSERVER
+      --------------------------------------------------------- */
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealItems.forEach((el) => observer.observe(el));
+      } else {
+        revealItems.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ---------------------------------------------------------
+         4. ROTACIÓN SUTIL DE DESTELLOS SVG AL HACER SCROLL
+      --------------------------------------------------------- */
+      const sparkles = document.querySelectorAll('.sparkle-scroll');
+      let ticking = false;
+      const updateSparkles = () => {
+        const scrollY = window.scrollY;
+        sparkles.forEach((sparkle) => {
+          const speed = parseFloat(sparkle.dataset.speed || '0.08');
+          sparkle.style.transform = `rotate(${(scrollY * speed).toFixed(2)}deg)`;
+        });
+        ticking = false;
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(updateSparkles);
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      /* ---------------------------------------------------------
+         5. ACORDEÓN DE PREGUNTAS FRECUENTES (#faq)
+      --------------------------------------------------------- */
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+
+          // Cierra otros ítems para mantener la lectura editorial limpia
+          faqItems.forEach((other) => {
+            if (other !== item) {
+              other.setAttribute('data-open', 'false');
+              other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          item.setAttribute('data-open', String(!isOpen));
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      /* ---------------------------------------------------------
+         6. PILLS DE SERVICIOS + PRESELECCIÓN DESDE #paquetes
+      --------------------------------------------------------- */
+      const servicePills = document.querySelectorAll('.service-pill');
+      const hiddenServiceInput = document.getElementById('servicio-seleccionado');
+      const packageButtons = document.querySelectorAll('[data-select-package]');
+      const contactSection = document.getElementById('contacto');
+      const nombreInput = document.getElementById('nombre');
+
+      const selectServicePill = (serviceName) => {
+        hiddenServiceInput.value = serviceName;
+        servicePills.forEach((pill) => {
+          const isMatch = pill.dataset.service === serviceName;
+          pill.setAttribute('aria-pressed', String(isMatch));
+        });
+      };
+
+      servicePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          selectServicePill(pill.dataset.service);
+          clearFeedback();
+        });
+      });
+
+      packageButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pkg = btn.dataset.selectPackage;
+          selectServicePill(pkg);
+          contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => nombreInput.focus({ preventScroll: true }), 650);
+        });
+      });
+
+      /* ---------------------------------------------------------
+         7. VALIDACIÓN Y ENVÍO DE FORMULARIO A WHATSAPP (wa.me)
+      --------------------------------------------------------- */
+      const contactForm = document.getElementById('contact-form');
+      const redesInput = document.getElementById('redes');
+      const objetivoInput = document.getElementById('objetivo');
+      const formFeedback = document.getElementById('form-feedback');
+
+      const showFeedback = (message) => {
+        formFeedback.textContent = message;
+        formFeedback.classList.remove('hidden');
+      };
+
+      const clearFeedback = () => {
+        formFeedback.textContent = '';
+        formFeedback.classList.add('hidden');
+      };
+
+      [nombreInput, objetivoInput].forEach((input) => {
+        input.addEventListener('input', clearFeedback);
+      });
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearFeedback();
+
+        const nombre = nombreInput.value.trim();
+        const redes = redesInput.value.trim();
+        const servicio = hiddenServiceInput.value.trim();
+        const objetivo = objetivoInput.value.trim();
+
+        if (!nombre) {
+          showFeedback('Por favor escribe tu nombre y el de tu empresa o marca.');
+          nombreInput.focus();
+          return;
+        }
+        if (!servicio) {
+          showFeedback('Por favor selecciona qué servicio necesitas.');
+          return;
+        }
+        if (!objetivo) {
+          showFeedback('Cuéntanos brevemente tu objetivo para preparar una propuesta clara.');
+          objetivoInput.focus();
+          return;
+        }
+
+        const lines = [
+          'Hola, Etéreo. Me gustaría cotizar un proyecto:',
+          '',
+          `• Nombre / Marca: ${nombre}`,
+          `• Servicio de interés: ${servicio}`,
+          redes ? `• Instagram / Sitio web: ${redes}` : null,
+          `• Objetivo: ${objetivo}`
+        ].filter((line) => line !== null);
+
+        const encodedMessage = encodeURIComponent(lines.join('\n'));
+        const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      /* ---------------------------------------------------------
+         8. PORTAFOLIO: FILTROS Y LIGHTBOX MODAL
+      --------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.portfolio-filter');
+      const portfolioCards = Array.from(document.querySelectorAll('.portfolio-card'));
+      const lightbox = document.getElementById('portfolio-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxLabel = document.getElementById('lightbox-label');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+
+      let currentFilter = 'all';
+      let currentIndex = 0;
+
+      const getVisibleCards = () =>
+        portfolioCards.filter((card) => currentFilter === 'all' || card.dataset.category === currentFilter);
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('bg-ink', active);
+            b.classList.toggle('text-cream', active);
+            b.classList.toggle('border-ink', active);
+            b.classList.toggle('bg-cream', !active);
+            b.classList.toggle('text-ink', !active);
+            b.classList.toggle('border-ink/20', !active);
+          });
+
+          portfolioCards.forEach((card) => {
+            const show = currentFilter === 'all' || card.dataset.category === currentFilter;
+            card.classList.toggle('hidden', !show);
+            if (show) card.classList.add('is-visible');
+          });
+        });
+      });
+
+      const showLightboxItem = (index) => {
+        const visible = getVisibleCards();
+        if (!visible.length) return;
+        currentIndex = (index + visible.length) % visible.length;
+        const card = visible[currentIndex];
+        lightboxImg.src = card.dataset.src;
+        lightboxImg.alt = card.dataset.title;
+        lightboxTitle.textContent = card.dataset.title;
+        lightboxLabel.textContent = card.dataset.label;
+      };
+
+      const openLightbox = (card) => {
+        const visible = getVisibleCards();
+        const idx = visible.indexOf(card);
+        showLightboxItem(idx >= 0 ? idx : 0);
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeLightbox = () => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      };
+
+      portfolioCards.forEach((card) => {
+        card.addEventListener('click', () => openLightbox(card));
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', () => showLightboxItem(currentIndex - 1));
+      lightboxNext.addEventListener('click', () => showLightboxItem(currentIndex + 1));
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showLightboxItem(currentIndex - 1);
+        if (e.key === 'ArrowRight') showLightboxItem(currentIndex + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
