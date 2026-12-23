@@ -327,6 +327,52 @@
       transform: translateY(0);
     }
 
+    /* Textura táctil tipo lino/papel para carpetas editoriales del Hero */
+    .folder-texture {
+      position: relative;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.04) 0px,
+          rgba(0, 0, 0, 0.04) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+    }
+
+    .folder-layer {
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .folder-layer:hover {
+      transform: translateY(-4px);
+    }
+
+    .folder-tab-pill {
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .glass-editorial {
+      background: rgba(247, 247, 242, 0.09);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(247, 247, 242, 0.18);
+    }
+
+    .tape-marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      white-space: nowrap;
+      animation: marqueeScroll 18s linear infinite;
+    }
+
     /* Respeto a usuarios con movimiento reducido */
     @media (prefers-reduced-motion: reduce) {
       .mask-inner,
@@ -389,7 +435,6 @@
       <!-- Centro: Enlaces de navegación (Desktop) -->
       <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-[0.9rem] font-normal text-ink/85" aria-label="Navegación principal">
         <a href="#servicios" class="nav-link hover:text-ink transition-colors">Servicios</a>
-        <a href="#demo-reel" class="nav-link hover:text-ink transition-colors">Demo Reel</a>
         <a href="#portafolio" class="nav-link hover:text-ink transition-colors">Portafolio</a>
         <a href="#paquetes" class="nav-link hover:text-ink transition-colors">Paquetes</a>
         <a href="#faq" class="nav-link hover:text-ink transition-colors">FAQ</a>
@@ -418,10 +463,6 @@
       <nav class="px-6 py-6 flex flex-col gap-1" aria-label="Menú móvil">
         <a href="#servicios" class="mobile-link py-3 border-b border-ink/10 text-base font-medium text-ink flex items-center justify-between">
           <span>Servicios</span>
-          <svg class="w-3.5 h-3.5 text-lavender"><use href="#etereo-sparkle"></use></svg>
-        </a>
-        <a href="#demo-reel" class="mobile-link py-3 border-b border-ink/10 text-base font-medium text-ink flex items-center justify-between">
-          <span>Demo Reel</span>
           <svg class="w-3.5 h-3.5 text-lavender"><use href="#etereo-sparkle"></use></svg>
         </a>
         <a href="#portafolio" class="mobile-link py-3 border-b border-ink/10 text-base font-medium text-ink flex items-center justify-between">
@@ -505,73 +546,153 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
                 </svg>
               </a>
-              <a href="#demo-reel" class="inline-flex items-center justify-center gap-2.5 rounded-full border border-ink text-ink text-[0.92rem] font-medium px-7 py-3.5 bg-transparent transition-all duration-300 hover:bg-ink hover:text-cream hover:-translate-y-0.5">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5.14v14l11-7-11-7z" />
+              <a href="#portafolio" class="inline-flex items-center justify-center gap-2.5 rounded-full border border-ink text-ink text-[0.92rem] font-medium px-7 py-3.5 bg-transparent transition-all duration-300 hover:bg-ink hover:text-cream hover:-translate-y-0.5">
+                <span>Ver Portafolio</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
                 </svg>
-                <span>Ver Demo Reel</span>
               </a>
             </div>
           </div>
 
-          <!-- Columna derecha: Composición visual editorial contemporánea -->
-          <div class="lg:col-span-5 hero-fade hero-fade-4 relative flex items-center justify-center">
-            <div class="relative w-full max-w-[440px] aspect-[4/4.35] rounded-[2rem] bg-ink border border-ink p-6 sm:p-8 flex flex-col justify-between overflow-hidden shadow-[0_30px_60px_-28px_rgba(18,18,18,0.45)]">
+          <!-- Columna derecha: Composición editorial de carpetas apiladas (inspo táctil) -->
+          <div class="lg:col-span-5 hero-fade hero-fade-4 relative flex items-center justify-center pt-6 sm:pt-4">
 
-              <!-- Línea orgánica SVG en Lima ácida y Azul cobalto -->
-              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 440" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <path d="M-30 330 C60 220, 140 390, 240 240 C310 135, 360 155, 440 40" stroke="#0F2BFF" stroke-width="56" stroke-linecap="round" opacity="0.92" />
-                <path d="M-20 355 C85 245, 165 405, 255 255 C325 140, 355 180, 445 85" stroke="#E2F87B" stroke-width="3.5" stroke-linecap="round" />
-                <circle cx="318" cy="112" r="46" stroke="#F7F7F2" stroke-width="1" stroke-dasharray="4 6" opacity="0.35" />
-              </svg>
-
-              <!-- Encabezado de póster editorial -->
-              <div class="relative z-10 flex items-center justify-between">
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-cream/10 backdrop-blur-sm border border-cream/20 px-3 py-1 text-[0.7rem] tracking-widest uppercase text-cream/90">
-                  Estudio · MX
-                </span>
-                <svg class="w-9 h-9 text-lavender sparkle-scroll" data-speed="0.14" aria-hidden="true">
-                  <use href="#etereo-sparkle"></use>
-                </svg>
-              </div>
-
-              <!-- Centro: Isotipo de Etéreo grande en cream con halo lila sutil -->
-              <div class="relative z-10 flex flex-col items-center justify-center my-auto float-slow">
-                <div class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
-                  <svg class="w-full h-full text-cream drop-shadow-[0_14px_26px_rgba(0,0,0,0.45)]" aria-hidden="true">
-                    <use href="#etereo-isotipo"></use>
-                  </svg>
-                </div>
-                <span class="font-serif italic text-cream text-[2.6rem] sm:text-[3rem] leading-none mt-2 tracking-tight">
-                  Etéreo
-                </span>
-              </div>
-
-              <!-- Pie de póster editorial -->
-              <div class="relative z-10 flex items-end justify-between border-t border-cream/20 pt-4">
-                <div>
-                  <p class="text-[0.68rem] uppercase tracking-[0.18em] text-lime font-medium">
-                    Dirección Creativa
-                  </p>
-                  <p class="text-cream/85 text-xs sm:text-sm font-light mt-0.5">
-                    Diseño · Video · Dron · Ads · Web
-                  </p>
-                </div>
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-lime text-ink font-serif italic text-lg">
-                  ✦
-                </span>
-              </div>
-            </div>
-
-            <!-- Destello lila exterior flotante (rotación con scroll) -->
-            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-lavender absolute -top-5 -left-2 sm:-left-6 sparkle-scroll pointer-events-none" data-speed="-0.16" aria-hidden="true">
-              <use href="#etereo-sparkle"></use>
+            <!-- Lazo / cinta orgánica suave en lavanda-cobalto de fondo -->
+            <svg class="pointer-events-none absolute -inset-8 sm:-inset-10 w-[calc(100%+4rem)] sm:w-[calc(100%+5rem)] h-[calc(100%+4rem)] sm:h-[calc(100%+5rem)] -z-10 opacity-70" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="heroRibbonGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#C9A2E8" stop-opacity="0.75" />
+                  <stop offset="55%" stop-color="#0F2BFF" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#E2F87B" stop-opacity="0.1" />
+                </linearGradient>
+              </defs>
+              <path d="M-20 430 C70 360, 120 470, 210 390 C285 320, 200 190, 290 120 C370 55, 450 95, 535 20" stroke="url(#heroRibbonGrad)" stroke-width="26" stroke-linecap="round" />
             </svg>
 
-            <!-- Etiqueta sticker inferior flotante -->
-            <div class="hidden sm:flex items-center gap-2 absolute -bottom-4 -right-3 bg-lime text-ink border border-ink rounded-full px-4 py-2 text-xs font-semibold tracking-tight shadow-[3px_3px_0px_#121212]">
-              <svg class="w-3.5 h-3.5 text-ink"><use href="#etereo-isotipo"></use></svg>
-              <span>Resultados medibles</span>
+            <!-- Stack de carpetas táctiles interactivas -->
+            <div class="relative w-full max-w-[440px]">
+
+              <!-- Destello exterior lila que rota suavemente con el scroll -->
+              <svg class="w-11 h-11 sm:w-12 sm:h-12 text-lavender absolute -top-9 -left-3 sm:-left-6 sparkle-scroll pointer-events-none z-30" data-speed="-0.15" aria-hidden="true">
+                <use href="#etereo-sparkle"></use>
+              </svg>
+
+              <!-- CAPA 1 (Atrás): Carpeta Lima Ácida — DISEÑO & WEB -->
+              <button
+                type="button"
+                data-hero-tab="diseno"
+                aria-pressed="false"
+                class="hero-folder-tab folder-layer folder-texture relative z-10 w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt cursor-pointer group">
+                <!-- Pestaña superior izquierda -->
+                <span class="inline-flex items-center gap-1.5 bg-lime text-ink text-[0.68rem] sm:text-[0.72rem] font-semibold uppercase tracking-[0.14em] px-5 pt-2.5 pb-2 rounded-t-[1.1rem] border border-b-0 border-ink/20 ml-5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
+                  Diseño &amp; Web
+                </span>
+                <!-- Cuerpo superior visible de la carpeta lima -->
+                <div class="h-14 sm:h-16 w-full rounded-t-[1.6rem] bg-lime border border-b-0 border-ink/20 px-6 flex items-center justify-between -mt-[1px]">
+                  <span class="font-serif italic text-ink/85 text-[1.15rem] sm:text-[1.25rem]">Identidad que vende</span>
+                  <span class="text-ink/60 text-xs font-medium tracking-wider uppercase">01</span>
+                </div>
+              </button>
+
+              <!-- CAPA 2 (Medio): Carpeta Lila Lavanda — VIDEO & DRON -->
+              <button
+                type="button"
+                data-hero-tab="video"
+                aria-pressed="false"
+                class="hero-folder-tab folder-layer folder-texture relative z-20 -mt-5 w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt cursor-pointer group">
+                <!-- Pestaña superior derecha -->
+                <div class="flex justify-end pr-6">
+                  <span class="inline-flex items-center gap-1.5 bg-lavender text-ink text-[0.68rem] sm:text-[0.72rem] font-semibold uppercase tracking-[0.14em] px-5 pt-2.5 pb-2 rounded-t-[1.1rem] border border-b-0 border-ink/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ink"></span>
+                    Video &amp; Dron
+                  </span>
+                </div>
+                <!-- Cuerpo superior visible de la carpeta lila -->
+                <div class="h-14 sm:h-16 w-full rounded-t-[1.6rem] bg-lavender border border-b-0 border-ink/20 px-6 flex items-center justify-between -mt-[1px]">
+                  <span class="font-serif italic text-ink/90 text-[1.15rem] sm:text-[1.25rem]">Tomas aéreas &amp; Reels</span>
+                  <span class="text-ink/65 text-xs font-medium tracking-wider uppercase">02</span>
+                </div>
+              </button>
+
+              <!-- CAPA 3 (Frente): Carpeta principal Negro Tinta — ESTUDIO ETÉREO -->
+              <div class="relative z-30 -mt-5">
+                <!-- Pestaña superior izquierda -->
+                <div class="flex items-end justify-between pl-5 pr-4">
+                  <button
+                    type="button"
+                    data-hero-tab="estudio"
+                    aria-pressed="true"
+                    class="hero-folder-tab inline-flex items-center gap-2 bg-ink text-lavender text-[0.68rem] sm:text-[0.72rem] font-semibold uppercase tracking-[0.16em] px-5 pt-2.5 pb-2 rounded-t-[1.1rem] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-lime">
+                    <span class="w-1.5 h-1.5 rounded-full bg-lime"></span>
+                    Estudio · 2026
+                  </button>
+                  <span class="text-[0.65rem] uppercase tracking-[0.18em] text-ink/45 pb-1.5 font-medium hidden sm:inline">
+                    Toca una pestaña ↑
+                  </span>
+                </div>
+
+                <!-- Cuerpo principal de la carpeta frontal -->
+                <div class="folder-texture relative rounded-[1.85rem] rounded-tl-[1.25rem] bg-ink text-cream border border-ink p-6 sm:p-8 overflow-hidden shadow-[0_32px_64px_-28px_rgba(18,18,18,0.52)] min-h-[295px] sm:min-h-[325px] flex flex-col justify-between">
+
+                  <!-- Resplandor editorial sutil (sin cruzar tipografía) -->
+                  <div class="pointer-events-none absolute -top-20 -right-16 w-56 h-56 rounded-full bg-cobalt/25 blur-3xl" aria-hidden="true"></div>
+                  <div class="pointer-events-none absolute -bottom-24 -left-12 w-52 h-52 rounded-full bg-lavender/15 blur-3xl" aria-hidden="true"></div>
+
+                  <!-- Micro-metadatos editoriales superiores -->
+                  <div class="relative z-10 flex items-center justify-between text-[0.66rem] uppercase tracking-[0.18em] text-cream/60">
+                    <span id="hero-folder-eyebrow" class="text-lime font-medium">Dirección Creativa</span>
+                    <span>Mérida · MX</span>
+                  </div>
+
+                  <!-- Contenido dinámico de la carpeta frontal -->
+                  <div class="relative z-10 my-5 sm:my-6">
+                    <div class="flex items-center gap-3.5 mb-4">
+                      <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cream text-ink flex items-center justify-center flex-shrink-0 shadow-md">
+                        <svg class="w-8 h-8 sm:w-9 sm:h-9" aria-hidden="true">
+                          <use href="#etereo-isotipo"></use>
+                        </svg>
+                      </div>
+                      <div>
+                        <p id="hero-folder-title" class="font-serif italic text-[2.4rem] sm:text-[2.85rem] leading-[0.95] text-cream tracking-tight">
+                          Etéreo
+                        </p>
+                        <p id="hero-folder-sub" class="text-[0.76rem] text-cream/65 font-light mt-1">
+                          Agencia creativa integral
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Tarjeta interior estilo glassmorphism sutil -->
+                    <div class="glass-editorial rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+                      <p id="hero-folder-copy" class="text-[0.8rem] sm:text-[0.84rem] leading-snug text-cream/90 font-light">
+                        Branding, contenido, pauta digital y web en un solo equipo creativo.
+                      </p>
+                      <svg class="w-5 h-5 text-lavender flex-shrink-0 sparkle-scroll" data-speed="0.12" aria-hidden="true">
+                        <use href="#etereo-sparkle"></use>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Cinta diagonal editorial sutil inspirada en pósters modernos -->
+                  <div class="relative z-10 -mx-6 sm:-mx-8 -mb-6 sm:-mb-8 bg-cobalt text-cream py-2 border-t border-cream/15 overflow-hidden">
+                    <div class="tape-marquee-track text-[0.68rem] font-semibold uppercase tracking-[0.18em]">
+                      <span class="px-3">DISEÑO &amp; IDENTIDAD <span class="text-lime mx-2">✦</span> VIDEO &amp; DRON <span class="text-lime mx-2">✦</span> ADS &amp; WEB <span class="text-lime mx-2">✦</span></span>
+                      <span class="px-3" aria-hidden="true">DISEÑO &amp; IDENTIDAD <span class="text-lime mx-2">✦</span> VIDEO &amp; DRON <span class="text-lime mx-2">✦</span> ADS &amp; WEB <span class="text-lime mx-2">✦</span></span>
+                      <span class="px-3" aria-hidden="true">DISEÑO &amp; IDENTIDAD <span class="text-lime mx-2">✦</span> VIDEO &amp; DRON <span class="text-lime mx-2">✦</span> ADS &amp; WEB <span class="text-lime mx-2">✦</span></span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Etiqueta sticker inferior flotante -->
+              <div class="hidden sm:flex items-center gap-2 absolute -bottom-4 -right-3 z-40 bg-lime text-ink border border-ink rounded-full px-4 py-2 text-xs font-semibold tracking-tight shadow-[3px_3px_0px_#121212]">
+                <svg class="w-3.5 h-3.5 text-ink"><use href="#etereo-isotipo"></use></svg>
+                <span>Resultados medibles</span>
+              </div>
+
             </div>
           </div>
 
@@ -602,67 +723,7 @@
     </div>
 
     <!-- =========================================================
-         4. DEMO REEL (#demo-reel)
-    ========================================================== -->
-    <section id="demo-reel" class="py-20 sm:py-28 relative">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-
-        <!-- Encabezado de sección -->
-        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 reveal">
-          <div class="inline-flex items-center gap-2 text-[0.75rem] uppercase tracking-[0.2em] text-ink/60 font-medium mb-4">
-            <svg class="w-3.5 h-3.5 text-lavender sparkle-scroll" data-speed="0.1"><use href="#etereo-sparkle"></use></svg>
-            <span>Showreel</span>
-            <svg class="w-3.5 h-3.5 text-lavender sparkle-scroll" data-speed="-0.1"><use href="#etereo-sparkle"></use></svg>
-          </div>
-          <h2 class="font-serif text-[2.8rem] sm:text-[3.8rem] lg:text-[4.25rem] leading-[1.03] text-ink font-normal">
-            Nuestro <em class="italic">Demo Reel</em>.
-          </h2>
-          <p class="mt-4 text-[0.98rem] sm:text-[1.05rem] text-ink/70 font-light leading-relaxed">
-            Un vistazo rápido a nuestra dirección visual, edición, tomas aéreas y campañas.
-          </p>
-        </div>
-
-        <!-- Marco editorial 16:9 responsivo con video de YouTube -->
-        <div class="reveal reveal-delay-1 relative">
-          <!-- Detalle decorativo detrás del frame -->
-          <div class="hidden sm:block absolute -inset-2.5 rounded-[2.2rem] border border-ink/15 -rotate-[0.6deg] pointer-events-none" aria-hidden="true"></div>
-
-          <div class="relative rounded-[1.5rem] sm:rounded-[2rem] bg-ink p-2.5 sm:p-4 border border-ink shadow-[0_28px_60px_-24px_rgba(18,18,18,0.35)]">
-            <!-- Barra superior editorial tipo visor -->
-            <div class="flex items-center justify-between px-2 pb-2.5 sm:pb-3 text-[0.7rem] text-cream/65 tracking-widest uppercase">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-lime"></span>
-                <span>Etéreo · Reel Oficial</span>
-              </div>
-              <span class="hidden sm:inline">HD · 16:9</span>
-            </div>
-
-            <!-- Contenedor iframe 16:9 -->
-            <div class="relative w-full aspect-video rounded-[1rem] sm:rounded-[1.25rem] overflow-hidden bg-charcoal">
-              <iframe
-                class="absolute inset-0 w-full h-full"
-                src="https://www.youtube.com/embed/S5YBWXsfoN4?rel=0"
-                title="Etéreo — Demo Reel Agencia Creativa"
-                frameborder="0"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen>
-              </iframe>
-            </div>
-          </div>
-
-          <!-- Destello decorativo en esquina -->
-          <svg class="hidden md:block w-11 h-11 text-lavender absolute -bottom-5 -right-5 sparkle-scroll pointer-events-none" data-speed="0.12" aria-hidden="true">
-            <use href="#etereo-sparkle"></use>
-          </svg>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================================================
-         5. SERVICIOS (#servicios) — Grid de 5 tarjetas (3 + 2 centradas)
+         4. SERVICIOS (#servicios) — Grid de 5 tarjetas (3 + 2 centradas)
     ========================================================== -->
     <section id="servicios" class="py-20 sm:py-28 border-t border-ink/10 relative overflow-x-clip">
       <!-- Curva orgánica sutil de fondo -->
@@ -1796,7 +1857,6 @@
         <!-- Enlaces rápidos -->
         <nav class="flex flex-wrap items-center gap-x-7 gap-y-3 text-[0.875rem] text-cream/75" aria-label="Enlaces del pie de página">
           <a href="#servicios" class="hover:text-lime transition-colors">Servicios</a>
-          <a href="#demo-reel" class="hover:text-lime transition-colors">Demo Reel</a>
           <a href="#portafolio" class="hover:text-lime transition-colors">Portafolio</a>
           <a href="#paquetes" class="hover:text-lime transition-colors">Paquetes</a>
           <a href="#faq" class="hover:text-lime transition-colors">FAQ</a>
@@ -2136,6 +2196,54 @@
         if (e.key === 'Escape') closeLightbox();
         if (e.key === 'ArrowLeft') showLightboxItem(currentIndex - 1);
         if (e.key === 'ArrowRight') showLightboxItem(currentIndex + 1);
+      });
+
+      /* ---------------------------------------------------------
+         9. HERO: PESTAÑAS INTERACTIVAS DE CARPETAS EDITORIALES
+      --------------------------------------------------------- */
+      const heroTabs = document.querySelectorAll('.hero-folder-tab');
+      const heroEyebrow = document.getElementById('hero-folder-eyebrow');
+      const heroTitle = document.getElementById('hero-folder-title');
+      const heroSub = document.getElementById('hero-folder-sub');
+      const heroCopy = document.getElementById('hero-folder-copy');
+
+      const heroTabData = {
+        estudio: {
+          eyebrow: 'Dirección Creativa',
+          eyebrowClass: 'text-lime font-medium',
+          title: 'Etéreo',
+          sub: 'Agencia creativa integral',
+          copy: 'Branding, contenido, pauta digital y web en un solo equipo creativo.'
+        },
+        diseno: {
+          eyebrow: '01 · Diseño & Web',
+          eyebrowClass: 'text-lime font-medium',
+          title: 'Identidad',
+          sub: 'Visuales coherentes y sitios rápidos',
+          copy: 'Carruseles, campañas gráficas y landing pages listas para convertir visitas en clientes.'
+        },
+        video: {
+          eyebrow: '02 · Video & Dron',
+          eyebrowClass: 'text-lavender font-medium',
+          title: 'Movimiento',
+          sub: 'Reels, TikToks y tomas aéreas',
+          copy: 'Producción audiovisual con ritmo editorial diseñada para retener desde el primer segundo.'
+        }
+      };
+
+      heroTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.heroTab;
+          const data = heroTabData[key];
+          if (!data || !heroTitle) return;
+
+          heroTabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+          heroEyebrow.className = data.eyebrowClass;
+          heroEyebrow.textContent = data.eyebrow;
+          heroTitle.textContent = data.title;
+          heroSub.textContent = data.sub;
+          heroCopy.textContent = data.copy;
+        });
       });
     })();
   </script>

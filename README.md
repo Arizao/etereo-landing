@@ -24,4 +24,3 @@ Este sitio es estático y no requiere paso de compilación:
 En `index.html`:
 1. Número de WhatsApp ya configurado (`WHATSAPP_NUMBER = '5215532474200'`).
 2. Correo configurado (`etereo.estudio.des@gmail.com`) e Instagram (`@etereo.estudio.des` — https://www.instagram.com/etereo.estudio.des/).
-3. Confirma en YouTube Studio que el video del Demo Reel (`S5YBWXsfoN4`) tenga habilitada la opción **Permitir inserción** para reproducirse dentro del sitio.
